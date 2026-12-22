@@ -1,0 +1,18 @@
+name: Windows
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet publish -c Release -o dist
+      - run: node --check app.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DriverBT-win-x64
+          path: dist/DriverBT.exe
