@@ -1,7 +1,7 @@
 name: Windows
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -22,3 +22,16 @@ jobs:
         with:
           name: DriverBT-win-x64
           path: dist/DriverBT.exe
+      - name: Release tested Windows build
+        if: github.ref == 'refs/tags/v1.0.0'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Copy-Item dist/DriverBT.exe .
+          $zip = "DriverBT-v1.0.0-Portable.zip"
+          Compress-Archive -Path DriverBT.exe,GUIDE-TH.md,OFL.txt,CHANGELOG.md -DestinationPath $zip
+          Get-FileHash DriverBT.exe,$zip | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS.txt -Encoding ascii
+          Get-Content SHA256SUMS.txt
+          gh release create v1.0.0 DriverBT.exe $zip SHA256SUMS.txt GUIDE-TH.md --verify-tag --title "DriverBT v1.0.0" --notes-file CHANGELOG.md
