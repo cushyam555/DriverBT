@@ -11,12 +11,48 @@ function theme(dark){
  $('#theme').textContent=dark?'☀':'☾'
  $('#theme').title=dark?'ใช้ธีมสว่าง':'ใช้ธีมมืด'
 }
+const chosen=new Set()
+function pick(u){
+ if(!u)return ''
+ const disabled=!u.Safe||s.ignored.includes(u.Id)
+ return `<input type="checkbox" aria-label="เลือก ${esc(u.Name)}" value="${esc(u.Id)}" ${disabled?'disabled':chosen.has(u.Id)?'checked':''}>`
+}
+function explain(u){
+ if(!u)return ''
+ if(s.ignored.includes(u.Id))return 'ยกเว้นแล้ว · กดเพื่อเลิกยกเว้น'
+ return u.Reason || (u.Safe?'':'ตรวจสอบผ่าน Windows Update')
+}
+function selectedButton(){
+ return s.Updates.some(u=>u.Safe&&!s.ignored.includes(u.Id))?btn('selected','ติดตั้งที่เลือก','primary'):''
+}
+document.addEventListener('change',e=>{
+ if(e.target.type==='checkbox'){
+  if(e.target.checked)chosen.add(e.target.value)
+  else chosen.delete(e.target.value)
+ }
+})
+let ticker
+function showStatus(text,working){
+ clearInterval(ticker)
+ const node=$('#status')
+ node.textContent=text||''
+ if(!working)return
+ const start=Date.now(),clock=document.createElement('span')
+ node.append(clock)
+ ticker=setInterval(()=>clock.textContent=' · '+Math.floor((Date.now()-start)/1000)+' วินาที',1000)
+ if(text==='กำลังค้นหาจาก Windows Update'){
+  const stop=document.createElement('button')
+  stop.dataset.do='cancelSearch'
+  stop.textContent='หยุดรอ'
+  node.append(stop)
+ }
+}
 function home(){
  const missing=s.Drivers.filter(d=>d.State==='ขาดหาย')
  const rows=s.Updates.map(u=>{
   const matches=s.Drivers.filter(d=>u.Hardware && d.Hardware?.some(x=>x.toUpperCase()===u.Hardware.toUpperCase()))
   const d=matches.length===1?matches[0]:null
-  return [d?.Name||u.Name,d?.Version,s.ignored.includes(u.Id)?'ยกเว้น':u.Safe?'มีอัปเดต':'ตรวจสอบเอง',u.Name,u]
+  return [d?.Name||u.Name,d?.Version,s.ignored.includes(u.Id)?'ยกเว้น':u.Auto?'มีอัปเดต':u.Safe?'เลือกเอง':'ดูเหตุผล',u.Name,u]
  })
  for(const d of missing)rows.push([d.Name,'—','ขาดหาย',d.Id])
  const stats=[['CPU',s.Cpu],['RAM',s.Ram],['GPU',s.Gpu]]
@@ -25,8 +61,9 @@ function home(){
  <div class="specs">${stats.map(([k,v])=>`<div><p>${k}</p><strong>${esc(v||'—')}</strong></div>`).join('')}</div></article>
  <article><div class="row actions"><div><h2>ไดรเวอร์</h2><p>${s.Scanned?'พบ '+s.Updates.length+' แพ็กเกจ':'ยังไม่ได้สแกน'}　·　ขาดหาย ${missing.length} รายการ</p></div>
  ${btn('scan',s.Scanned?'สแกนอีกครั้ง':'สแกนอย่างเดียว')}${btn('all',s.Scanned?'อัปเดตทั้งหมด':'สแกนและอัปเดตทั้งหมด','primary')}</div>
+ <div class="row">${selectedButton()}${s.Updates.some(u=>!u.Safe)?btn("windowsUpdate","เปิด Windows Update"):""}</div>
  <div class="grid labels"><span>อุปกรณ์</span><span>เวอร์ชันปัจจุบัน</span><span>สถานะ</span></div>
- ${rows.map(([name,version,state,info,u])=>`<details><summary class="grid"><span class="device"><svg viewBox="0 0 24 24"><path d="${icons[u?.Kind==='Display'?2:1]}"/></svg>${esc(name)}</span><span>${esc(version||'—')}</span><span><i class="${u?'warn':'bad'}">●</i> ${state}</span><span>›</span></summary><p>${esc(info)}</p>${u?btn('ignore:'+u.Id,s.ignored.includes(u.Id)?'เลิกยกเว้น':'ยกเว้น'):'<button data-page="2">ดูข้อมูลเครื่อง</button>'}</details>`).join('')}
+ ${rows.map(([name,version,state,info,u])=>`<details><summary class="grid"><span class="device">${pick(u)}<svg viewBox="0 0 24 24"><path d="${icons[u?.Kind==='Display'?2:1]}"/></svg><span>${esc(name)}<small>${esc(explain(u))}</small></span></span><span>${esc(version||'—')}</span><span><i class="${u?'warn':'bad'}">●</i> ${state}</span><span>›</span></summary><p>${esc(info)}</p>${u?btn('ignore:'+u.Id,s.ignored.includes(u.Id)?'เลิกยกเว้น':'ยกเว้น'):'<button data-page="2">ดูข้อมูลเครื่อง</button>'}</details>`).join('')}
  ${!rows.length?`<p>${s.Scanned?'ไม่พบรายการอัปเดต':'กดสแกนอย่างเดียวเพื่อตรวจสอบ Windows Update'}</p>`:''}
  <button class="primary" data-page="1">ดูไดรเวอร์ทั้งหมด ›</button></article>`
 }
@@ -42,15 +79,15 @@ $('header').ondblclick=e=>{if(e.target===$('header'))send('win:max')}
 function draw(){
  theme(s.dark)
  document.body.classList.toggle('busy',s.busy)
- $('#status').textContent=s.message==='พร้อมสแกน'?'':s.message
+ showStatus(s.message==='พร้อมสแกน'?'':s.message,s.busy)
  $('nav').innerHTML=pages.map((p,i)=>`<button title="${p}" data-page="${i}" class="${page===i?'active':''}"><svg viewBox="0 0 24 24"><path d="${icons[i]}"/></svg><span>${p}</span></button>`).join('')
  const total=s.Drivers.length
  const scanned=s.Scanned
- const updates=()=>card('ผลการสแกน · Windows Update',`<p>อัปเดตเฉพาะรายการที่รองรับและไม่ได้ยกเว้น ระบบจะสำรองก่อนติดตั้ง</p><div class="row">${btn('scan','สแกนอย่างเดียว')}${btn('selected','ติดตั้งที่เลือก')}</div>`+
+ const updates=()=>card('ผลการสแกน · Windows Update',`<p>อัปเดตเฉพาะรายการที่รองรับและไม่ได้ยกเว้น ระบบจะสำรองก่อนติดตั้ง</p><div class="row">${btn('scan','สแกนอย่างเดียว')}${selectedButton()}${btn('windowsUpdate','เปิด Windows Update')}</div>`+
  (s.Updates.map(u=>{
  const skip=s.ignored.includes(u.Id)
- return `<div class="line"><label><input type="checkbox" value="${esc(u.Id)}" ${skip||!u.Safe?'disabled':''}> ${esc(u.Name)}</label>
- <p>${esc(u.Kind)} · ${esc(u.Date)} · ${esc(u.Hardware)}</p><div class="row"><span class="warn">${skip?'ยกเว้นแล้ว':u.Safe?'พร้อมอัปเดต':'ตรวจสอบด้วยตนเอง'}</span>${btn('ignore:'+u.Id,skip?'เลิกยกเว้น':'ยกเว้น')}</div></div>`
+ return `<div class="line"><label>${pick(u)} ${esc(u.Name)}</label>
+ <p>${esc(u.Kind)} · ${esc(u.Date)} · ${esc(u.Hardware)}</p><div class="row"><span class="warn">${esc(explain(u)||'พร้อมอัปเดต')}</span>${btn('ignore:'+u.Id,skip?'เลิกยกเว้น':'ยกเว้น')}</div></div>`
  }).join('')||(scanned?'ไม่มีรายการในผลล่าสุด':'ยังไม่มีผลสแกน')))
  const views=[
  home,
@@ -58,7 +95,7 @@ function draw(){
  ()=>card('รายละเอียดเครื่อง',lines(s.Specs)),
  ()=>card('สำรองและกู้คืน','<p>เก็บแพ็กเกจไดรเวอร์ภายนอกใน %LOCALAPPDATA%\\DriverBT\\Backups เลือกไฟล์ INF ที่ไว้ใจได้เพื่อให้ Windows พิจารณาติดตั้ง การกู้คืนอาจไม่เปลี่ยนรุ่นที่ใช้อยู่</p><div class="row">'+btn('backup','สำรองตอนนี้','primary')+btn('restore','กู้คืนจาก INF')+'</div>'),
  ()=>card('ประวัติ 300 เหตุการณ์ล่าสุด',btn('export','ส่งออกรายงาน JSON')+lines(s.history)),
- ()=>card('DriverBT 1.1.0','<div class="row">'+btn('check','ตรวจสอบรุ่นใหม่')+btn('link:DriverBT','ดาวน์โหลด DriverBT')+'</div>')+card('ค้นหาด้วยตนเองจากเว็บไซต์ทางการ','<div class="row">'+s.links.slice(0,-1).map(k=>btn('link:'+k,k)).join('')+'</div>')+card('รายการยกเว้น',s.ignored.map(id=>btn('ignore:'+id,'เลิกยกเว้น '+id)).join('')||'ไม่มี')
+ ()=>card('DriverBT 1.1.1','<div class="row">'+btn('check','ตรวจสอบรุ่นใหม่')+btn('link:DriverBT','ดาวน์โหลด DriverBT')+'</div>')+card('ค้นหาด้วยตนเองจากเว็บไซต์ทางการ','<div class="row">'+s.links.slice(0,-1).map(k=>btn('link:'+k,k)).join('')+'</div>')+card('รายการยกเว้น',s.ignored.map(id=>btn('ignore:'+id,'เลิกยกเว้น '+id)).join('')||'ไม่มี')
  ]
  $('section').innerHTML=views[page]()
  document.querySelectorAll('section button[data-do],input').forEach(el=>{if(s.busy)el.disabled=true})
@@ -69,6 +106,7 @@ document.onclick=e=>{
 
  if(b.dataset.page){page=+b.dataset.page;draw();$('main').scrollTop=0;return}
  let cmd=b.dataset.do
+ if(cmd==='scan')chosen.clear()
  if(cmd==='selected'){
  const ids=[...document.querySelectorAll('input:checked')].map(el=>el.value)
  if(!ids.length){$('#status').textContent='กรุณาเลือกรายการก่อน';return}
@@ -95,7 +133,9 @@ chrome.webview.addEventListener('message',({data})=>{
   }
   return
  }
- if(data.progress){$('#status').textContent=data.progress;return}
- s=data;draw()
+ if(data.progress){s.message=data.progress;showStatus(data.progress,true);return}
+ s=data
+ for(const id of chosen)if(!s.Updates.some(u=>u.Id===id&&u.Safe&&!s.ignored.includes(id)))chosen.delete(id)
+ draw()
 })
 send('init')

@@ -2,8 +2,8 @@ using System.Diagnostics;
 using System.Management;
 
 record Driver(string Id,string Name,string Version,string Vendor,string State,string[] Hardware);
-record Candidate(string Id,string Name,string Kind,string Hardware,string Date,bool Safe);
-class Engine(Action<string> status,string root)
+record Candidate(string Id,string Name,string Kind,string Hardware,string Date,bool Safe,bool Auto,string Reason);
+class Engine(Action<string> status,string root,Func<string,string,bool> consent)
 {
     public string Host => Environment.MachineName;
     public string OS="",Cpu="",Ram="",Gpu="";
@@ -18,7 +18,7 @@ class Engine(Action<string> status,string root)
         using var results=q.Get();
         foreach(ManagementObject item in results) using(item) yield return item;
     }
-    public void Inventory()
+    public virtual void Inventory()
     {
         status("กำลังอ่านข้อมูลอุปกรณ์");
         OS=Query("SELECT Caption FROM Win32_OperatingSystem").Select(x=>$"{x["Caption"]}").FirstOrDefault()?.Replace("Microsoft ","")+" · 64-bit";
@@ -50,57 +50,139 @@ class Engine(Action<string> status,string root)
     public static bool Allowed(string kind,string title) =>
         new[]{"Display","Net","Media","Bluetooth","Camera","Image","Printer","AudioEndpoint","HIDClass"}.Contains(kind,StringComparer.OrdinalIgnoreCase)
         && !System.Text.RegularExpressions.Regex.IsMatch(title,@"firmware|bios|uefi",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-    public void Run(bool install,HashSet<string> selected,HashSet<string> ignored)
-    {
-        Scanned=false; Updates=[];
-        Inventory();
-        status("กำลังค้นหาจาก Windows Update");
-        dynamic session=Com("Session"), search=session.CreateUpdateSearcher();
+    static bool Manual(string kind,string title) =>
+        new[]{"Extension","SoftwareComponent","Monitor","Mouse","Keyboard","USBDevice","Biometric","Sensor","SmartCardReader","WPD","PrintQueue"}.Contains(kind,StringComparer.OrdinalIgnoreCase)
+        && !System.Text.RegularExpressions.Regex.IsMatch(title,@"firmware|bios|uefi",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    readonly Dictionary<string,object> cache=new();
+    object session;
+    Task<(object session,object result)> searchTask;
+    public volatile CancellationTokenSource SearchCancel;
+    DateTime scannedAt;
+    bool restart;
+    internal virtual dynamic Create(string name)=>Com(name);
+    (object,object) Search(){
+        dynamic current=Create("Session");
+        dynamic search=current.CreateUpdateSearcher();
         search.Online=true;
         dynamic result=search.Search("IsInstalled=0 and IsHidden=0 and Type='Driver'");
-        if((int)result.ResultCode!=2) throw new Exception("ค้นหาไม่สมบูรณ์");
-        dynamic items=result.Updates;
-        var pending=new List<object>();
+        if((int)result.ResultCode!=2)throw new Exception("Windows Update ค้นหาไม่สมบูรณ์ โปรดสแกนอีกครั้ง");
+        return ((object)current,(object)result);
+    }
+    void Scan(){
+        if(searchTask is {IsCompleted:false})throw new Exception("Windows Update ยังไม่คืนผลจากครั้งก่อน โปรดรอสักครู่");
+        Scanned=false;
+        cache.Clear();
+        Updates=[];
+        Inventory();
+        using var cancel=new CancellationTokenSource();
+        SearchCancel=cancel;
+        status("กำลังค้นหาจาก Windows Update");
+        searchTask=Task.Run(Search);
+        object result;
+        try{
+            (session,result)=searchTask.WaitAsync(TimeSpan.FromMinutes(5),cancel.Token).GetAwaiter().GetResult();
+        }catch(TimeoutException){throw new Exception("Windows Update ไม่ตอบภายใน 5 นาที หยุดรอแล้ว ไม่มีการติดตั้ง");}
+        catch(OperationCanceledException){status("หยุดรอผลแล้ว ไม่มีการติดตั้ง");return;}
+        finally{SearchCancel=null;}
+        status("กำลังตรวจสอบแพ็กเกจ");
+        dynamic items=((dynamic)result).Updates;
+        var found=new List<Candidate>();
         for(int i=0;i<items.Count;i++){
             dynamic u=items[i];
-            string id=u.Identity.UpdateID,kind=u.DriverClass??"", title=u.Title;
-            bool safe=Allowed(kind,title) && !u.InstallationBehavior.CanRequestUserInput && (bool)u.EulaAccepted;
-            Updates.Add(new(id,title,kind,u.DriverHardwareID??"",Convert.ToDateTime(u.DriverVerDate).ToString("yyyy-MM-dd"),safe));
-            if(install && safe && !ignored.Contains(id) && (selected==null||selected.Contains(id))) pending.Add(u);
+            string id=u.Identity.UpdateID,kind=((string)u.DriverClass??"").Trim(),title=u.Title;
+            if(!cache.TryAdd(id,u))continue;
+            bool automatic=Allowed(kind,title);
+            bool selectable=automatic||Manual(kind,title);
+            string reason="";
+            if(!selectable) reason=$"ไม่รองรับประเภท {kind} หรือเป็นเฟิร์มแวร์ ให้ตรวจใน Windows Update";
+            else if(u.InstallationBehavior.CanRequestUserInput){
+                selectable=false;reason="ต้องโต้ตอบกับตัวติดตั้ง ให้เปิด Windows Update";
+            }else if(!u.EulaAccepted)reason="ต้องอ่านและยอมรับข้อตกลงก่อนติดตั้ง";
+            else if(!automatic)reason="ต้องเลือกติดตั้งเอง";
+            found.Add(new(id,title,kind,u.DriverHardwareID??"",Convert.ToDateTime(u.DriverVerDate).ToString("yyyy-MM-dd"),selectable,automatic&&reason=="",reason));
         }
+        Updates=found;
+        scannedAt=DateTime.UtcNow;
         Scanned=true;
-        status($"พบข้อเสนออัปเดต {Updates.Count} รายการ");
-        if(!install || pending.Count==0) return;
-        dynamic installer=session.CreateUpdateInstaller();
+    }
+    public void Run(bool install,HashSet<string> selected,HashSet<string> ignored)
+    {
+        if(install && restart){status("โปรดเริ่มระบบใหม่ก่อนอัปเดตต่อ");return;}
+        if(!install || !Scanned){
+            if(selected!=null){status("โปรดสแกนใหม่แล้วเลือกรายการ");return;}
+            Scan();
+            if(!Scanned)return;
+        }
+        if(DateTime.UtcNow-scannedAt>TimeSpan.FromMinutes(30)){
+            status("ผลสแกนเกิน 30 นาที โปรดกดสแกนอีกครั้ง");return;
+        }
+        var available=Updates.Where(x=>!ignored.Contains(x.Id)).ToList();
+        var pending=available.Where(x=>x.Safe && (selected==null?x.Auto:selected.Contains(x.Id))).ToList();
+        string summary=$"พบ {Updates.Count} รายการ · อัตโนมัติ {available.Count(x=>x.Auto)} · เลือกเอง {available.Count(x=>x.Safe&&!x.Auto)} · ไม่รองรับ {available.Count(x=>!x.Safe)} · ยกเว้น {Updates.Count-available.Count}";
+        status(summary);
+        if(!install)return;
+        if(pending.Count==0){
+            status(Updates.Count==0?"Windows Update ไม่พบไดรเวอร์ใหม่":"ไม่มีรายการที่ติดตั้งได้ในโหมดนี้ · "+summary+" · ดูเหตุผลด้านล่าง");return;
+        }
+        dynamic current=session;
+        dynamic installer=current.CreateUpdateInstaller();
+        if(installer.IsBusy)throw new Exception("Windows Update กำลังติดตั้งรายการอื่น โปรดลองใหม่ภายหลัง");
         if(installer.RebootRequiredBeforeInstallation) throw new Exception("โปรดเริ่มระบบใหม่ก่อนติดตั้ง");
+        var ready=new List<Candidate>();
+        foreach(var x in pending){
+            dynamic u=cache[x.Id];
+            if(!u.EulaAccepted){
+                if(selected==null || !consent(x.Name,(string)u.EulaText)){status("ข้ามข้อตกลง "+x.Name);continue;}
+                u.AcceptEula();
+            }
+            ready.Add(x);
+        }
+        if(ready.Count==0){status("ไม่มีรายการที่ยอมรับข้อตกลง จึงไม่ได้ติดตั้ง");return;}
         Backup();
-        int n=0;
-        foreach(dynamic u in pending){
-            dynamic one=Com("UpdateColl");
+        int n=0,done=0;
+        foreach(var x in ready){
+            dynamic u=cache[x.Id];
+            dynamic one=Create("UpdateColl");
             one.Add(u);
-            status($"ดาวน์โหลด {++n}/{pending.Count}  {u.Title}");
-            dynamic download=session.CreateUpdateDownloader();
-            download.Updates=one;
-            dynamic dr=download.Download();
-            if((int)dr.ResultCode!=2 || !u.IsDownloaded) throw new Exception($"ดาวน์โหลดไม่สำเร็จ 0x{(int)dr.HResult:X8}");
-            status($"ติดตั้ง {n}/{pending.Count}  {u.Title}");
+            n++;
+            if(!u.IsDownloaded){
+                status($"ดาวน์โหลด {n}/{ready.Count}  {x.Name}");
+                dynamic download=current.CreateUpdateDownloader();
+                download.Updates=one;
+                dynamic dr=download.Download();
+                if((int)dr.ResultCode!=2 || !u.IsDownloaded) throw new Exception($"ดาวน์โหลด {x.Name} ไม่สำเร็จ 0x{(int)dr.GetUpdateResult(0).HResult:X8}");
+            }
+            status($"ติดตั้ง {n}/{ready.Count}  {x.Name}");
             installer.Updates=one;
             installer.AllowSourcePrompts=false;
             dynamic ir=installer.Install();
-            if((int)ir.ResultCode!=2) throw new Exception($"ติดตั้งไม่สมบูรณ์ 0x{(int)ir.GetUpdateResult(0).HResult:X8}");
-            status($"ติดตั้งแล้ว {u.Title}");
-            if(ir.RebootRequired){status("โปรดเริ่มระบบใหม่ก่อนอัปเดตต่อ");break;}
+            restart=ir.RebootRequired;
+            if((int)ir.ResultCode!=2) throw new Exception($"ติดตั้ง {x.Name} ไม่สมบูรณ์ 0x{(int)ir.GetUpdateResult(0).HResult:X8}"+(restart?" โปรดเริ่มระบบใหม่":""));
+            done++;
+            Updates.Remove(x);
+            cache.Remove(x.Id);
+            status($"ติดตั้งแล้ว {x.Name}");
+            if(restart)break;
         }
-        Run(false,null,ignored);
+        string complete=$"ติดตั้งสำเร็จ {done} รายการ · เหลือ {Updates.Count} รายการ";
+        if(!restart){
+            try{Inventory();}catch{complete+=" · อ่านข้อมูลเครื่องใหม่ไม่ได้";}
+        }
+        status(complete+(restart?" · โปรดเริ่มระบบใหม่":""));
     }
     static int Execute(string file,params string[] args){
         var p=new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,file)){UseShellExecute=false,CreateNoWindow=true};
         foreach(var arg in args)p.ArgumentList.Add(arg);
         using var proc=Process.Start(p);
+        if(!proc.WaitForExit(180000) && args[0]!="/add-driver"){
+            proc.Kill(true);
+            throw new TimeoutException("สำรองข้อมูลเกิน 3 นาที");
+        }
         proc.WaitForExit();
         return proc.ExitCode;
     }
-    public void Backup(){
+    public virtual void Backup(){
         status("กำลังขอสร้างจุดคืนค่าระบบ");
         try{
             if(Execute(@"WindowsPowerShell\v1.0\powershell.exe","-NoProfile","-NonInteractive","-Command","Checkpoint-Computer -Description DriverBT -RestorePointType DEVICE_DRIVER_INSTALL -ErrorAction Stop -WarningAction Stop")!=0)
@@ -117,6 +199,6 @@ class Engine(Action<string> status,string root)
         Backup();
         int rc=Execute("pnputil.exe","/add-driver",inf,"/install");
         status(rc switch{0=>"เพิ่มแพ็กเกจแล้ว Windows จะเลือกไดรเวอร์ที่เหมาะสม",3010=>"โปรดเริ่มระบบใหม่",_=>$"กู้คืนไม่สำเร็จ ({rc})"});
-        Inventory();
+        Scanned=false;Updates=[];cache.Clear();Inventory();
     }
 }

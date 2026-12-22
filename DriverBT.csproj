@@ -9,9 +9,10 @@
 <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
 <ApplicationManifest>app.manifest</ApplicationManifest>
 <ApplicationIcon>DriverBT.ico</ApplicationIcon>
-<Version>1.1.0</Version>
+<Version>1.1.1</Version>
 </PropertyGroup>
 <ItemGroup>
+<Compile Remove="tests/**/*.cs"/>
 <EmbeddedResource Include="*.ttf;index.html;app.js;style.css"/>
 <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50"/>
 <PackageReference Include="System.Management" Version="10.0.0"/>

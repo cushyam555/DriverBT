@@ -45,3 +45,8 @@ input::placeholder{color:var(--muted)}
 .ne,.nw,.se,.sw{width:7px;height:7px}
 .w,.nw,.sw{left:0}.e,.ne,.se{right:0}.n,.nw,.ne{top:0}.s,.sw,.se{bottom:0}
 @media(max-width:900px){body{--side:72px;font-size:15px}nav span{display:none}.pc{margin-bottom:32px}.row{gap:14px}strong{font-size:16px}}
+input[type=checkbox]{flex:none;cursor:pointer;width:18px;height:18px;accent-color:var(--blue);margin:0 4px 0 0;vertical-align:middle}
+input[type=checkbox]:disabled{cursor:not-allowed}
+.device small{display:block;color:var(--muted);font-size:14px}
+#status{position:sticky;top:0;background:var(--bg);z-index:1}
+#status button{margin-left:20px}

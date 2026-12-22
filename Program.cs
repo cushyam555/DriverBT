@@ -58,8 +58,8 @@ class Program:Form
         BackColor=dark?Color.FromArgb(22,24,28):Color.White;
         ignored=JsonSerializer.Deserialize<HashSet<string>>(Get("ignored")??"[]");
         history=JsonSerializer.Deserialize<List<string>>(Get("history")??"[]");
-        engine=new Engine(Log,Root);
-        Text="DriverBT  •  1.1.0";
+        engine=new Engine(Log,Root,Consent);
+        Text="DriverBT  •  1.1.1";
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         MinimumSize=new Size(760,540);
         StartPosition=FormStartPosition.CenterScreen;
@@ -124,7 +124,15 @@ class Program:Form
                 return;
             }
             if(cmd.StartsWith("win:")){WindowCommand(cmd[4..]);return;}
+            if(cmd=="cancelSearch"){
+                try{engine.SearchCancel?.Cancel();}catch(ObjectDisposedException){}
+                return;
+            }
             if(busy)return;
+            if(cmd=="windowsUpdate"){
+                Process.Start(new ProcessStartInfo("ms-settings:windowsupdate"){UseShellExecute=true});
+                return;
+            }
             try{await DispatchCommand(e.TryGetWebMessageAsString());}
             catch(Exception ex){message="เกิดข้อผิดพลาด "+ex.Message;}
             finally{
@@ -156,6 +164,20 @@ class Program:Form
         Save("history",history);
         view.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new{progress=text}));
     }
+    bool Consent(string name,string text){
+        if(string.IsNullOrWhiteSpace(text))return false;
+        if(InvokeRequired)return (bool)Invoke(new Func<bool>(()=>Consent(name,text)));
+        using var box=new Form{Text="ข้อตกลง · "+name,Size=new Size(760,540),StartPosition=FormStartPosition.CenterParent};
+        var body=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Text=text};
+        var buttons=new FlowLayoutPanel{Dock=DockStyle.Bottom,AutoSize=true};
+        var skip=new Button{Text="ข้าม",DialogResult=DialogResult.Cancel,AutoSize=true};
+        buttons.Controls.Add(skip);
+        buttons.Controls.Add(new Button{Text="ยอมรับและติดตั้ง",DialogResult=DialogResult.OK,AutoSize=true});
+        box.Controls.Add(body);
+        box.Controls.Add(buttons);
+        box.CancelButton=skip;
+        return box.ShowDialog(this)==DialogResult.OK;
+    }
     async Task DispatchCommand(string input){
         var parts=input.Split(':',2);
         string action=parts[0],arg=parts.ElementAtOrDefault(1)??"";
@@ -183,10 +205,10 @@ class Program:Form
         try{
             if(action=="check"){
                 using var http=new HttpClient();
-                http.DefaultRequestHeaders.UserAgent.ParseAdd("DriverBT/1.0");
+                http.DefaultRequestHeaders.UserAgent.ParseAdd("DriverBT/1.1.1");
                 using var json=JsonDocument.Parse(await http.GetStringAsync("https://api.github.com/repos/cushyam555/DriverBT/releases/latest"));
                 var version=Version.Parse(json.RootElement.GetProperty("tag_name").GetString().TrimStart('v'));
-                Log(version>new Version(1,1,0)?$"มีรุ่น {version} เปิด DriverBT เพื่อดาวน์โหลด":"ใช้รุ่นล่าสุดแล้ว");return;
+                Log(version>new Version(1,1,1)?$"มีรุ่น {version} เปิด DriverBT เพื่อดาวน์โหลด":"ใช้รุ่นล่าสุดแล้ว");return;
             }
             await Task.Run(()=>{
                 switch(action){
