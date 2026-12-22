@@ -1,10 +1,13 @@
 using System.Diagnostics;
 using System.Management;
 
-record Driver(string Id,string Name,string Version,string Vendor,string State);
+record Driver(string Id,string Name,string Version,string Vendor,string State,string[] Hardware);
 record Candidate(string Id,string Name,string Kind,string Hardware,string Date,bool Safe);
 class Engine(Action<string> status,string root)
 {
+    public string Host => Environment.MachineName;
+    public string OS="",Cpu="",Ram="",Gpu="";
+    public bool Scanned;
     public List<Driver> Drivers = [];
     public List<Candidate> Updates = [];
     public List<string> Specs = [];
@@ -18,20 +21,29 @@ class Engine(Action<string> status,string root)
     public void Inventory()
     {
         status("กำลังอ่านข้อมูลอุปกรณ์");
-        Specs=[Environment.OSVersion.VersionString];
+        OS=Query("SELECT Caption FROM Win32_OperatingSystem").Select(x=>$"{x["Caption"]}").FirstOrDefault()?.Replace("Microsoft ","")+" · 64-bit";
+        Specs=[Host,OS];
+        Cpu=Ram=Gpu="";
+
         foreach(var (table,column) in new[]{("ComputerSystem","Model"),("Processor","Name"),("VideoController","Name"),("BaseBoard","Product"),("DiskDrive","Model")})
             foreach(var x in Query($"SELECT * FROM Win32_{table}")){
                 Specs.Add($"{x[column]}");
-                if(table=="ComputerSystem") Specs.Add($"RAM {Convert.ToDouble(x["TotalPhysicalMemory"])/1073741824:N1} GB");
+                switch(table){
+                    case "ComputerSystem":
+                        Ram=$"{Convert.ToDouble(x["TotalPhysicalMemory"])/1073741824:0.#} GB";
+                        Specs.Add("RAM "+Ram);break;
+                    case "Processor": Cpu=$"{x[column]}".Trim();break;
+                    case "VideoController": Gpu=Gpu.Length==0?$"{x[column]}":Gpu+" / "+x[column];break;
+                }
             }
         var installed=new Dictionary<string,(string version,string vendor)>(StringComparer.OrdinalIgnoreCase);
         foreach(var x in Query("SELECT DeviceID,DriverVersion,DriverProviderName FROM Win32_PnPSignedDriver"))
             installed[$"{x["DeviceID"]}"]=($"{x["DriverVersion"]}",$"{x["DriverProviderName"]}");
         Drivers=[];
-        foreach(var x in Query("SELECT Name,DeviceID,ConfigManagerErrorCode FROM Win32_PnPEntity WHERE Present=True")){
+        foreach(var x in Query("SELECT Name,DeviceID,HardwareID,ConfigManagerErrorCode FROM Win32_PnPEntity WHERE Present=True")){
             string id=$"{x["DeviceID"]}", code=$"{x["ConfigManagerErrorCode"]}";
             installed.TryGetValue(id,out var v);
-            Drivers.Add(new(id,x["Name"]?.ToString()??id,v.version??"—",v.vendor??"—",code switch{"28"=>"ขาดหาย","0"=>"ปกติ",_=>"รหัส "+code}));
+            Drivers.Add(new(id,x["Name"]?.ToString()??id,v.version??"—",v.vendor??"—",code switch{"28"=>"ขาดหาย","0"=>"ปกติ",_=>"รหัส "+code},x["HardwareID"] as string[]??[]));
         }
     }
     static dynamic Com(string name)=>Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update."+name,true));
@@ -40,7 +52,7 @@ class Engine(Action<string> status,string root)
         && !System.Text.RegularExpressions.Regex.IsMatch(title,@"firmware|bios|uefi",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
     public void Run(bool install,HashSet<string> selected,HashSet<string> ignored)
     {
-        Updates=[];
+        Scanned=false; Updates=[];
         Inventory();
         status("กำลังค้นหาจาก Windows Update");
         dynamic session=Com("Session"), search=session.CreateUpdateSearcher();
@@ -56,6 +68,7 @@ class Engine(Action<string> status,string root)
             Updates.Add(new(id,title,kind,u.DriverHardwareID??"",Convert.ToDateTime(u.DriverVerDate).ToString("yyyy-MM-dd"),safe));
             if(install && safe && !ignored.Contains(id) && (selected==null||selected.Contains(id))) pending.Add(u);
         }
+        Scanned=true;
         status($"พบข้อเสนออัปเดต {Updates.Count} รายการ");
         if(!install || pending.Count==0) return;
         dynamic installer=session.CreateUpdateInstaller();

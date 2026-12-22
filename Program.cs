@@ -53,11 +53,13 @@ class Program:Form
     static void Save(string k,object v)=>Db("INSERT OR REPLACE INTO settings VALUES(@k,@v)",k,JsonSerializer.Serialize(v));
     Program(){
         Db("CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY,v TEXT)");
-        dark=Get("dark")!="false";
+        dark=Get("dark")=="true";
+        FormBorderStyle=FormBorderStyle.None;
+        BackColor=dark?Color.FromArgb(22,24,28):Color.White;
         ignored=JsonSerializer.Deserialize<HashSet<string>>(Get("ignored")??"[]");
         history=JsonSerializer.Deserialize<List<string>>(Get("history")??"[]");
         engine=new Engine(Log,Root);
-        Text="DriverBT  •  1.0.0";
+        Text="DriverBT  •  1.1.0";
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         MinimumSize=new Size(760,540);
         StartPosition=FormStartPosition.CenterScreen;
@@ -78,6 +80,26 @@ class Program:Form
         using var m=new MemoryStream();s.CopyTo(m);return m.ToArray();
     }
     static string Read(string f)=>System.Text.Encoding.UTF8.GetString(Resource(f));
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern bool ReleaseCapture();
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern nint SendMessageW(nint window,uint msg,nint wp,nint lp);
+    void WindowCommand(string cmd){
+        switch(cmd){
+            case "min": WindowState=FormWindowState.Minimized;break;
+            case "max":
+                MaximizedBounds=new Rectangle(Point.Empty,Screen.FromControl(this).WorkingArea.Size);
+                WindowState=WindowState==FormWindowState.Maximized?FormWindowState.Normal:FormWindowState.Maximized;break;
+            case "close": if(!busy)BeginInvoke(Close);break;
+            default:
+                if(WindowState!=FormWindowState.Normal || !int.TryParse(cmd,out int hit) || !(hit==2 || hit is >=10 and <=17))return;
+                BeginInvoke(()=>{
+                    ReleaseCapture();
+                    var pt=Cursor.Position;
+                    SendMessageW(Handle,0xA1,hit,(pt.Y<<16)|(pt.X&65535));
+                });break;
+        }
+    }
     async Task Start(){
         var env=await CoreWebView2Environment.CreateAsync(null,Path.Combine(Root,"Browser"));
         await view.EnsureCoreWebView2Async(env);
@@ -88,10 +110,34 @@ class Program:Form
         w.NewWindowRequested+=(_,e)=>e.Handled=true;
         view.AllowExternalDrop=false;
         w.WebMessageReceived+=async (_,e)=>{
-            if(e.Source!="about:blank"||busy)return;
+            if(e.Source!="about:blank")return;
+            string cmd=e.TryGetWebMessageAsString();
+            if(Smoke && cmd=="verified"){
+                Environment.ExitCode=0;
+                BeginInvoke(Close);
+                return;
+            }
+            if(cmd=="theme"){
+                dark=!dark;
+                w.PostWebMessageAsJson(JsonSerializer.Serialize(new{theme=dark}));
+                try{Save("dark",dark);}catch(Exception){w.PostWebMessageAsJson("{\"progress\":\"บันทึกธีมไม่ได้\"}");}
+                return;
+            }
+            if(cmd.StartsWith("win:")){WindowCommand(cmd[4..]);return;}
+            if(busy)return;
             try{await DispatchCommand(e.TryGetWebMessageAsString());}
             catch(Exception ex){message="เกิดข้อผิดพลาด "+ex.Message;}
-            finally{busy=false;Render();if(Smoke)BeginInvoke(Close);}
+            finally{
+                busy=false;
+                Render();
+                if(Smoke){
+                    if(Environment.ExitCode!=0)BeginInvoke(Close);
+                    else{
+                        Environment.ExitCode=2;
+                        w.PostWebMessageAsJson("{\"testTheme\":true}");
+                    }
+                }
+            }
         };
         var css=Read("style.css");
         foreach(string f in new[]{"Sarabun-Regular.ttf","Sarabun-Bold.ttf"})
@@ -100,7 +146,7 @@ class Program:Form
         w.NavigationCompleted+=(_,_)=>w.NavigationStarting+=(_,e)=>e.Cancel=true;
     }
     void Render()=>view.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new{
-        dark,busy,message,ignored,history,links=links.Keys,engine.Drivers,engine.Specs,engine.Updates
+        dark,busy,message,ignored,history,links=links.Keys,engine.Drivers,engine.Specs,engine.Updates,engine.Host,engine.OS,engine.Cpu,engine.Ram,engine.Gpu,engine.Scanned
     }));
     void Log(string text){
         if(InvokeRequired){Invoke(()=>Log(text));return;}
@@ -113,7 +159,7 @@ class Program:Form
     async Task DispatchCommand(string input){
         var parts=input.Split(':',2);
         string action=parts[0],arg=parts.ElementAtOrDefault(1)??"";
-        if(action=="theme"){dark=!dark;Save("dark",dark);return;}
+
         if(action=="ignore"){
             if(!ignored.Remove(arg)&&engine.Updates.Any(x=>x.Id==arg))ignored.Add(arg);
             Save("ignored",ignored);return;
@@ -140,7 +186,7 @@ class Program:Form
                 http.DefaultRequestHeaders.UserAgent.ParseAdd("DriverBT/1.0");
                 using var json=JsonDocument.Parse(await http.GetStringAsync("https://api.github.com/repos/cushyam555/DriverBT/releases/latest"));
                 var version=Version.Parse(json.RootElement.GetProperty("tag_name").GetString().TrimStart('v'));
-                Log(version>new Version(1,0,0)?$"มีรุ่น {version} เปิด DriverBT เพื่อดาวน์โหลด":"ใช้รุ่นล่าสุดแล้ว");return;
+                Log(version>new Version(1,1,0)?$"มีรุ่น {version} เปิด DriverBT เพื่อดาวน์โหลด":"ใช้รุ่นล่าสุดแล้ว");return;
             }
             await Task.Run(()=>{
                 switch(action){

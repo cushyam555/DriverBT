@@ -1,4 +1,4 @@
-# DriverBT 1.0.0
+# DriverBT 1.1.0
 
 โปรแกรมภาษาไทยสำหรับ Windows 10/11 x64 ใช้ Windows Update Agent ตามนโยบายเครื่อง ต้องมีอินเทอร์เน็ต สิทธิ์ผู้ดูแล และ [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
