@@ -7,6 +7,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 class Program:Form
 {
+    static readonly bool Smoke=Environment.GetCommandLineArgs().Contains("--smoke");
     static readonly string Root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DriverBT");
     readonly WebView2 view=new(){Dock=DockStyle.Fill};
     readonly Engine engine;
@@ -29,6 +30,7 @@ class Program:Form
         ["DriverBT"]="https://github.com/cushyam555/DriverBT/releases/latest"
     };
     [STAThread] static void Main(){
+        if(Smoke) Environment.ExitCode=1;
         ApplicationConfiguration.Initialize();
         using var mutex=new Mutex(true,@"Local\DriverBT-v1",out bool first);
         if(!first)return;
@@ -36,7 +38,7 @@ class Program:Form
             Directory.CreateDirectory(Root);
             SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_winsqlite3());
             Application.Run(new Program());
-        }catch(Exception e){MessageBox.Show(e.Message,"DriverBT");}
+        }catch(Exception e){if(Smoke)throw;MessageBox.Show(e.Message,"DriverBT");}
     }
     static string Db(string sql,string key="",string val=""){
         using var db=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=Path.Combine(Root,"data.db")}.ToString());
@@ -68,7 +70,7 @@ class Program:Form
         };
         Shown+=async (_,_)=>{
             try{await Start();}
-            catch(Exception ex){MessageBox.Show("เปิดหน้าจอไม่ได้ โปรดตรวจสอบ WebView2 Runtime\n"+ex.Message);Close();}
+            catch(Exception ex){if(Smoke)throw;MessageBox.Show("เปิดหน้าจอไม่ได้ โปรดตรวจสอบ WebView2 Runtime\n"+ex.Message);Close();}
         };
     }
     static byte[] Resource(string file){
@@ -87,9 +89,9 @@ class Program:Form
         view.AllowExternalDrop=false;
         w.WebMessageReceived+=async (_,e)=>{
             if(e.Source!="about:blank"||busy)return;
-            try{await Handle(e.TryGetWebMessageAsString());}
+            try{await DispatchCommand(e.TryGetWebMessageAsString());}
             catch(Exception ex){message="เกิดข้อผิดพลาด "+ex.Message;}
-            finally{busy=false;Render();}
+            finally{busy=false;Render();if(Smoke)BeginInvoke(Close);}
         };
         var css=Read("style.css");
         foreach(string f in new[]{"Sarabun-Regular.ttf","Sarabun-Bold.ttf"})
@@ -108,7 +110,7 @@ class Program:Form
         Save("history",history);
         view.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new{progress=text}));
     }
-    async Task Handle(string input){
+    async Task DispatchCommand(string input){
         var parts=input.Split(':',2);
         string action=parts[0],arg=parts.ElementAtOrDefault(1)??"";
         if(action=="theme"){dark=!dark;Save("dark",dark);return;}
@@ -142,7 +144,17 @@ class Program:Form
             }
             await Task.Run(()=>{
                 switch(action){
-                    case "init":engine.Inventory();Log("พร้อมสแกน");break;
+                    case "init":
+                        engine.Inventory();
+                        Log("พร้อมสแกน");
+                        if(Smoke){
+                            if(engine.Drivers.Count==0 || Engine.Allowed("Firmware","BIOS") || !Engine.Allowed("Net","Wireless")) throw new Exception("Inventory or policy failed");
+                            dynamic session=Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.Session",true));
+                            dynamic searcher=session.CreateUpdateSearcher();
+                            searcher.Online=false;
+                            Environment.ExitCode=0;
+                        }
+                        break;
                     case "scan":case "all":case "selected":
                         engine.Run(action!="scan",action=="selected"?arg.Split(',').ToHashSet():null,ignored);break;
                     case "backup":engine.Backup();break;
