@@ -79,7 +79,8 @@ class Engine(Action<string> status,string root,Func<string,string,bool> consent)
         return keys.Where(key=>drivers.Any(d=>d.State=="ขาดหาย" && (d.Id.StartsWith(key+"&",StringComparison.OrdinalIgnoreCase)
             ||d.Hardware.Any(h=>h.Equals(key,StringComparison.OrdinalIgnoreCase)||h.StartsWith(key+"&",StringComparison.OrdinalIgnoreCase))))).ToArray();
     }
-    public CancellationTokenSource SearchCancel;
+    byte[] verifiedPackage;
+    public volatile CancellationTokenSource SearchCancel;
     public void Run(bool install,HashSet<string> selected,HashSet<string> ignored){
         Scanned=false; Updates=[];
         Inventory();
@@ -89,15 +90,20 @@ class Engine(Action<string> status,string root,Func<string,string,bool> consent)
         }
         string dir=Directory.CreateTempSubdirectory("DriverBT-").FullName;
         try{
-            using var cancel=new CancellationTokenSource();
-            SearchCancel=cancel;
-            status("กำลังดาวน์โหลดจาก Dell");
-            using var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){
-                Timeout=TimeSpan.FromMinutes(3),MaxResponseContentBufferSize=12000000};
-            var bytes=http.GetByteArrayAsync(Source,cancel.Token).GetAwaiter().GetResult();
-            SearchCancel=null;
+            var bytes=verifiedPackage;
+            if(bytes==null){
+                using var cancel=new CancellationTokenSource();
+                SearchCancel=cancel;
+                status("กำลังดาวน์โหลดจาก Dell");
+                using var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){
+                    Timeout=TimeSpan.FromMinutes(3),MaxResponseContentBufferSize=12000000};
+                bytes=http.GetByteArrayAsync(Source,cancel.Token).GetAwaiter().GetResult();
+                cancel.Token.ThrowIfCancellationRequested();
+                SearchCancel=null;
+            }
             status("ตรวจสอบแพ็กเกจ Intel และจับคู่รหัส PCI");
             var inf=Extract(bytes,dir);
+            verifiedPackage=bytes;
             string content=File.ReadAllText(inf);
             var ids=Targets(Drivers,content);
             Scanned=true;

@@ -1,6 +1,6 @@
-# DriverBT 1.1.2
+# DriverBT 1.2.0
 
-โปรแกรมภาษาไทยสำหรับ Windows 10/11 x64 ใช้ Windows Update Agent ตามนโยบายเครื่อง ต้องมีอินเทอร์เน็ต สิทธิ์ผู้ดูแล และ [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
+โปรแกรมภาษาไทยสำหรับ Windows 10/11 x64 ดาวน์โหลด Intel Broadwell-DE จาก Dell โดยตรงเฉพาะ PCI 8086:6Fxx ที่ตรงกับ INF และขาดไดรเวอร์ ต้องมีอินเทอร์เน็ต สิทธิ์ผู้ดูแล และ [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
 [ดาวน์โหลด](https://github.com/cushyam555/DriverBT/releases) · [คู่มือ](GUIDE-TH.md) · [ประวัติรุ่น](CHANGELOG.md)
 
