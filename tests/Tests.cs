@@ -20,14 +20,25 @@ static class Tests{
       Engine.Lookup(catalog,"Unknown","10HT","",19045)!="")throw new Exception("Model lookup failed");
    Console.WriteLine("Local USB matching, firmware exclusion, diagnostics redaction, HP/Lenovo/Dell lookup passed");
   }finally{local.Delete(true);}
-  if(!OperatingSystem.IsWindows())return;
+
   var dir=Directory.CreateTempSubdirectory();
   try{
    using var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false});
    var ix=Engine.ClientIndex();
    var target=ix.First(b=>b.Ids.Contains(@"PCI\VEN_8086&DEV_4601"));
-   Engine.ExtractClient(await http.GetByteArrayAsync(Engine.ClientUrl),Path.Combine(dir.FullName,"intel"),[target]);
+   try{
+   var offline=Environment.GetEnvironmentVariable("DRIVERBT_TEST_INTEL");
+   if(offline!=null)new Offline().Import(offline);
+   var bytes=offline==null?await http.GetByteArrayAsync(Engine.ClientUrl):File.ReadAllBytes(offline);
+   Engine.ExtractClient(bytes,Path.Combine(dir.FullName,"intel"),ix);
    if(!Directory.GetFiles(dir.FullName,"*.inf",SearchOption.AllDirectories).Any())throw new Exception("Intel");
+   var intelText=File.ReadAllText(Path.Combine(dir.FullName,"intel",target.Inf.Offset.ToString(),target.Inf.Name));
+   if(!Engine.InfIds(intelText).Contains(@"PCI\VEN_8086&DEV_4601"))throw new Exception("Intel ID");
+   Console.WriteLine("Intel archive verified, extracted "+ix.Length+" INF packages");
+   }catch(HttpRequestException ex)when(ex.StatusCode==System.Net.HttpStatusCode.Forbidden){
+    Console.WriteLine("::warning::Intel download blocked by HTTP 403 on this host. Test local import separately.");
+   }
+   if(!OperatingSystem.IsWindows())return;
    var file=Engine.Extract(await http.GetByteArrayAsync(Engine.Source),dir.FullName);
    var content=File.ReadAllText(file);
    foreach(string suffix in new[]{"6FC0","6FBF","6F36","6FE3","6F34","6FE2","6FB8","6FAE","6FFE"})

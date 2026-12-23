@@ -94,7 +94,7 @@ function draw(){
  ()=>card('รายละเอียดเครื่อง',lines(s.Specs)),
  ()=>card('สำรองและกู้คืน','<p>เก็บแพ็กเกจไดรเวอร์ภายนอกใน %LOCALAPPDATA%\\DriverBT\\Backups เลือกไฟล์ INF ที่ไว้ใจได้เพื่อให้ Windows พิจารณาติดตั้ง การกู้คืนอาจไม่เปลี่ยนรุ่นที่ใช้อยู่</p><div class="row">'+btn('backup','สำรองตอนนี้','primary')+btn('restore','กู้คืนจาก INF')+'</div>'),
  ()=>card('ประวัติ 300 เหตุการณ์ล่าสุด',btn('report','รายงานข้อผิดพลาด')+'　'+btn('export','ส่งออกข้อมูลเต็ม (มีข้อมูลส่วนตัว)')+lines(s.history)),
- ()=>card('DriverBT 1.3.0','<div class="row">'+btn('check','ตรวจสอบรุ่นใหม่')+btn('link:DriverBT','ดาวน์โหลด DriverBT')+'</div>')+card('ค้นหาด้วยตนเองจากเว็บไซต์ทางการ','<div class="row">'+s.links.slice(0,-1).map(k=>btn('link:'+k,k)).join('')+'</div>')+card('รายการยกเว้น',s.ignored.map(id=>btn('ignore:'+id,'เลิกยกเว้น '+id)).join('')||'ไม่มี')
+ ()=>card('DriverBT 1.3.0','<div class="row">'+btn('check','ตรวจสอบรุ่นใหม่')+btn('link:DriverBT','ดาวน์โหลด DriverBT')+'</div>')+card('ใช้ไฟล์จากผู้ผลิต','<p>เลือกไฟล์ Intel SetupChipset 10.1.20658.8883 หรือ Dell YV36W เท่านั้น โปรแกรมตรวจ SHA-256 และไม่เรียกใช้ EXE</p>'+btn('import','เลือกไฟล์แพ็กเกจที่ดาวน์โหลดไว้','primary'))+card('ค้นหาด้วยตนเองจากเว็บไซต์ทางการ','<div class="row">'+s.links.slice(0,-1).map(k=>btn('link:'+k,k)).join('')+'</div>')+card('รายการยกเว้น',s.ignored.map(id=>btn('ignore:'+id,'เลิกยกเว้น '+id)).join('')||'ไม่มี')
  ]
  $('section').innerHTML=views[page]()
  document.querySelectorAll('section button[data-do],input').forEach(el=>{if(s.busy)el.disabled=true})

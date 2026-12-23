@@ -147,6 +147,20 @@ class Engine(Action<string> status,string root,Func<string,string,bool> consent)
             }
         }
     }
+    public void Import(string file){
+        using var stream=File.OpenRead(file);
+        if(stream.Length is not (102896464 or 11857096))throw new InvalidDataException("ขนาดไฟล์ไม่ตรงกับรุ่นที่รองรับ");
+        var data=new byte[stream.Length];
+        stream.ReadExactly(data);
+        if(data.Length==102896464){
+            Verify(data,"f20b9f97e9a81e613d4d529aad5d3948f5e449998cd118c6def4037ca6536446");
+            clientCache=data;
+        }else{
+            Verify(data,"8f56cb9901de89ea0a73d9ae21a391144b55529b13bfbf93203921405f92ca2d");
+            verifiedPackage=data;
+        }
+    }
+    static string Failure(Exception e)=>e is HttpRequestException h && h.StatusCode.HasValue ? "HTTP "+(int)h.StatusCode.Value : e.GetType().Name;
     byte[] clientCache;
     byte[] verifiedPackage;
     public volatile CancellationTokenSource SearchCancel;
@@ -198,7 +212,7 @@ class Engine(Action<string> status,string root,Func<string,string,bool> consent)
                 }catch(OperationCanceledException){status("ยกเลิกการดาวน์โหลดหรือหมดเวลา");return;}
                 catch(Exception ex){
                     verifiedPackage=null;
-                    Diagnostics.Add($"Dell {ex.GetType().Name} 0x{ex.HResult:X8}");
+                    Diagnostics.Add($"Dell {Failure(ex)} 0x{ex.HResult:X8}");
                     status("อ่านแพ็กเกจ Dell ไม่สำเร็จ "+ex.Message);
                 }finally{SearchCancel=null;}
             }
@@ -220,12 +234,12 @@ class Engine(Action<string> status,string root,Func<string,string,bool> consent)
                 }catch(OperationCanceledException){status("ยกเลิกการดาวน์โหลดหรือหมดเวลา");return;}
                 catch(Exception ex){
                     clientCache=null;
-                    Diagnostics.Add($"Intel {ex.GetType().Name} 0x{ex.HResult:X8}");
+                    Diagnostics.Add($"Intel {Failure(ex)} 0x{ex.HResult:X8}");
                 }finally{SearchCancel=null;}
             }
             Scanned=true;
             string summary=$"ตรวจ {Drivers.Count} อุปกรณ์ · ขาด {missing.Count} · พบ {Updates.Count} แพ็กเกจ";
-            if(Diagnostics.Any(x=>x.Contains("0x")))summary+=" · บางแหล่งขัดข้อง ดูรายงาน";
+            if(Diagnostics.Any(x=>x.Contains("0x")))summary+=" · บางแหล่งขัดข้อง ดูรายงานหรือเลือกไฟล์ในตั้งค่า";
             Diagnostics.Add(summary);
             var pending=Updates.Where(u=>!ignored.Contains(u.Id)&&(selected==null?u.Auto:selected.Contains(u.Id))).ToList();
             if(!install||pending.Count==0){status(summary+(install?" · ไม่มีรายการที่เลือกติดตั้งได้":""));return;}

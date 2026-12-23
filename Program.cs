@@ -16,6 +16,8 @@ class Program:Form
     bool busy,dark=true;
     string message="พร้อมใช้งาน";
     readonly Dictionary<string,string> links=new(){
+        ["Intel Chipset 10.1.20658.8883"]=Engine.ClientUrl,
+        ["Dell YV36W"]=Engine.Source,
         ["NVIDIA"]="https://www.nvidia.com/en-us/drivers/",
         ["AMD"]="https://www.amd.com/en/support/download/drivers.html",
         ["Intel"]="https://www.intel.com/content/www/us/en/download-center/home.html",
@@ -208,6 +210,12 @@ class Program:Form
                MessageBox.Show(this,"ตรวจสอบรุ่นและรุ่นย่อย Windows ก่อนใช้ แพ็กเกจอาจมีขนาดหลาย GB\n"+uri,"เปิดลิงก์ผู้ผลิต",MessageBoxButtons.OKCancel)==DialogResult.OK)
                 Process.Start(new ProcessStartInfo(uri.AbsoluteUri){UseShellExecute=true});
             return;
+        }
+        if(action=="import"){
+            using var picker=new OpenFileDialog{Filter="Intel SetupChipset / Dell YV36W|*.exe"};
+            if(picker.ShowDialog(this)!=DialogResult.OK)return;
+            engine.Import(picker.FileName);
+            action="scan";
         }
         if(action=="folder"){
             using var picker=new FolderBrowserDialog{Description="เลือกโฟลเดอร์ไดรเวอร์ที่แตกไฟล์จากผู้ผลิตที่เชื่อถือได้",UseDescriptionForTitle=true};
