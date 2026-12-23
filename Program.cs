@@ -16,7 +16,6 @@ class Program:Form
     bool busy,dark=true;
     string message="พร้อมใช้งาน";
     readonly Dictionary<string,string> links=new(){
-        ["Microsoft Catalog"]="https://www.catalog.update.microsoft.com/Home.aspx",
         ["NVIDIA"]="https://www.nvidia.com/en-us/drivers/",
         ["AMD"]="https://www.amd.com/en/support/download/drivers.html",
         ["Intel"]="https://www.intel.com/content/www/us/en/download-center/home.html",
@@ -59,7 +58,7 @@ class Program:Form
         ignored=JsonSerializer.Deserialize<HashSet<string>>(Get("ignored")??"[]");
         history=JsonSerializer.Deserialize<List<string>>(Get("history")??"[]");
         engine=new Engine(Log,Root,Consent);
-        Text="DriverBT  •  1.1.2";
+        Text="DriverBT  •  1.2.0";
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         MinimumSize=new Size(760,540);
         StartPosition=FormStartPosition.CenterScreen;
@@ -129,10 +128,6 @@ class Program:Form
                 return;
             }
             if(busy)return;
-            if(cmd=="windowsUpdate"){
-                Process.Start(new ProcessStartInfo("ms-settings:windowsupdate"){UseShellExecute=true});
-                return;
-            }
             try{await DispatchCommand(e.TryGetWebMessageAsString());}
             catch(Exception ex){message="เกิดข้อผิดพลาด "+ex.Message;}
             finally{
@@ -167,7 +162,7 @@ class Program:Form
     bool Consent(string name,string text){
         if(string.IsNullOrWhiteSpace(text))return false;
         if(InvokeRequired)return (bool)Invoke(new Func<bool>(()=>Consent(name,text)));
-        using var box=new Form{Text="ข้อตกลง · "+name,Size=new Size(760,540),StartPosition=FormStartPosition.CenterParent};
+        using var box=new Form{Text="ยืนยันการติดตั้ง · "+name,Size=new Size(760,540),StartPosition=FormStartPosition.CenterParent};
         var body=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Text=text};
         var buttons=new FlowLayoutPanel{Dock=DockStyle.Bottom,AutoSize=true};
         var skip=new Button{Text="ข้าม",DialogResult=DialogResult.Cancel,AutoSize=true};
@@ -205,10 +200,10 @@ class Program:Form
         try{
             if(action=="check"){
                 using var http=new HttpClient();
-                http.DefaultRequestHeaders.UserAgent.ParseAdd("DriverBT/1.1.2");
+                http.DefaultRequestHeaders.UserAgent.ParseAdd("DriverBT/1.2.0");
                 using var json=JsonDocument.Parse(await http.GetStringAsync("https://api.github.com/repos/cushyam555/DriverBT/releases/latest"));
                 var version=Version.Parse(json.RootElement.GetProperty("tag_name").GetString().TrimStart('v'));
-                Log(version>new Version(1,1,2)?$"มีรุ่น {version} เปิด DriverBT เพื่อดาวน์โหลด":"ใช้รุ่นล่าสุดแล้ว");return;
+                Log(version>new Version(1,2,0)?$"มีรุ่น {version} เปิด DriverBT เพื่อดาวน์โหลด":"ใช้รุ่นล่าสุดแล้ว");return;
             }
             await Task.Run(()=>{
                 switch(action){
@@ -216,10 +211,7 @@ class Program:Form
                         engine.Inventory();
                         Log("พร้อมสแกน");
                         if(Smoke){
-                            if(engine.Drivers.Count==0 || Engine.Allowed("Firmware","BIOS") || !Engine.Allowed("Net","Wireless")) throw new Exception("Inventory or policy failed");
-                            dynamic session=Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.Session",true));
-                            dynamic searcher=session.CreateUpdateSearcher();
-                            searcher.Online=false;
+                            if(engine.Drivers.Count==0) throw new Exception("Inventory failed");
                             Environment.ExitCode=0;
                         }
                         break;

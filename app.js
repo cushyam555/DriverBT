@@ -20,7 +20,7 @@ function pick(u){
 function explain(u){
  if(!u)return ''
  if(s.ignored.includes(u.Id))return 'ยกเว้นแล้ว · กดเพื่อเลิกยกเว้น'
- return u.Reason || (u.Safe?'':'ตรวจสอบผ่าน Windows Update')
+ return u.Reason || (u.Safe?'':'ตรวจสอบผ่านผู้ผลิต')
 }
 function selectedButton(){
  return s.Updates.some(u=>u.Safe&&!s.ignored.includes(u.Id))?btn('selected','ติดตั้งที่เลือก','primary'):''
@@ -40,35 +40,27 @@ function showStatus(text,working){
  const start=Date.now(),clock=document.createElement('span')
  node.append(clock)
  ticker=setInterval(()=>clock.textContent=' · '+Math.floor((Date.now()-start)/1000)+' วินาที',1000)
- if(text==='กำลังค้นหาจาก Windows Update'){
+ if(text==='กำลังดาวน์โหลดจาก Dell'){
   const stop=document.createElement('button')
   stop.dataset.do='cancelSearch'
-  stop.textContent='หยุดรอ'
+  stop.textContent='หยุดดาวน์โหลด'
   node.append(stop)
  }
 }
 function home(){
  const missing=s.Drivers.filter(d=>d.State==='ขาดหาย')
- const paired=new Set()
- const rows=s.Updates.map(u=>{
-  const key=u.Hardware?.toUpperCase()
-  const xeon=u.Safe&&u.Kind?.toLowerCase()==='otherhardware'
-  const matches=s.Drivers.filter(d=>key && [...(d.Hardware||[]),d.Id||''].some(x=>x.toUpperCase()===key || xeon&&x.toUpperCase().startsWith(key+'&')))
-  if(xeon)matches.forEach(d=>paired.add(d))
-  const d=matches.length===1?matches[0]:null
-  return [xeon?u.Name:d?.Name||u.Name,d?.Version,s.ignored.includes(u.Id)?'ยกเว้น':u.Auto?'มีอัปเดต':u.Safe?'เลือกเอง':'ดูเหตุผล',u.Name,u]
- })
- for(const d of missing)if(!paired.has(d))rows.push([d.Name,'—','ขาดหาย',d.Id])
+ const rows=s.Updates.map(u=>[u.Name,'—',s.ignored.includes(u.Id)?'ยกเว้น':'ตรงกับเครื่อง',u.Hardware,u])
+ for(const d of missing)rows.push([d.Name,'—','ขาดหาย',d.Id])
  const stats=[['CPU',s.Cpu],['RAM',s.Ram],['GPU',s.Gpu]]
  return `<article class="pc"><div class="row"><svg viewBox="0 0 24 24"><path d="${icons[2]}"/></svg>
  <div><h1>${esc(s.Host||'ข้อมูลเครื่อง')}</h1><p>${esc(s.OS)}</p></div><button class="primary" data-page="2">ดูข้อมูลเครื่อง ›</button></div>
  <div class="specs">${stats.map(([k,v])=>`<div><p>${k}</p><strong>${esc(v||'—')}</strong></div>`).join('')}</div></article>
  <article><div class="row actions"><div><h2>ไดรเวอร์</h2><p>${s.Scanned?'พบ '+s.Updates.length+' แพ็กเกจ':'ยังไม่ได้สแกน'}　·　ขาดหาย ${missing.length} รายการ</p></div>
- ${btn('scan',s.Scanned?'สแกนอีกครั้ง':'สแกนอย่างเดียว')}${btn('all',s.Scanned?'อัปเดตทั้งหมด':'สแกนและอัปเดตทั้งหมด','primary')}</div>
- <div class="row">${selectedButton()}${s.Updates.some(u=>!u.Safe)?btn("windowsUpdate","เปิด Windows Update"):""}</div>
+ ${btn('scan',s.Scanned?'สแกนอีกครั้ง':'สแกนอย่างเดียว')}${btn('all',s.Scanned?'ติดตั้งแพ็กเกจ':'สแกนและติดตั้งจาก Dell','primary')}</div>
+ <div class="row">${selectedButton()}</div>
  <div class="grid labels"><span>อุปกรณ์</span><span>เวอร์ชันปัจจุบัน</span><span>สถานะ</span></div>
  ${rows.map(([name,version,state,info,u])=>`<details><summary class="grid"><span class="device">${pick(u)}<svg viewBox="0 0 24 24"><path d="${icons[u?.Kind==='Display'?2:1]}"/></svg><span>${esc(name)}<small>${esc(explain(u))}</small></span></span><span>${esc(version||'—')}</span><span><i class="${u?'warn':'bad'}">●</i> ${state}</span><span>›</span></summary><p>${esc(info)}</p>${u?btn('ignore:'+u.Id,s.ignored.includes(u.Id)?'เลิกยกเว้น':'ยกเว้น'):'<button data-page="2">ดูข้อมูลเครื่อง</button>'}</details>`).join('')}
- ${!rows.length?`<p>${s.Scanned?'ไม่พบรายการอัปเดต':'กดสแกนอย่างเดียวเพื่อตรวจสอบ Windows Update'}</p>`:''}
+ ${!rows.length?`<p>${s.Scanned?'ไม่พบรายการอัปเดต':'สแกนหาแพ็กเกจ Intel Xeon จาก Dell'}</p>`:''}
  <button class="primary" data-page="1">ดูไดรเวอร์ทั้งหมด ›</button></article>`
 }
 for(const [i,edge] of ['w','e','n','nw','ne','s','sw','se'].entries()){
@@ -87,7 +79,7 @@ function draw(){
  $('nav').innerHTML=pages.map((p,i)=>`<button title="${p}" data-page="${i}" class="${page===i?'active':''}"><svg viewBox="0 0 24 24"><path d="${icons[i]}"/></svg><span>${p}</span></button>`).join('')
  const total=s.Drivers.length
  const scanned=s.Scanned
- const updates=()=>card('ผลการสแกน · Windows Update',`<p>อัปเดตเฉพาะรายการที่รองรับและไม่ได้ยกเว้น ระบบจะสำรองก่อนติดตั้ง</p><div class="row">${btn('scan','สแกนอย่างเดียว')}${selectedButton()}${btn('windowsUpdate','เปิด Windows Update')}</div>`+
+ const updates=()=>card('ผลการสแกน · Dell / Intel',`<p>ดาวน์โหลดเฉพาะแพ็กเกจชิปเซ็ต Intel Broadwell-DE สำหรับอุปกรณ์ที่ขาดไดรเวอร์</p><div class="row">${btn('scan','สแกนอย่างเดียว')}${selectedButton()}</div>`+
  (s.Updates.map(u=>{
  const skip=s.ignored.includes(u.Id)
  return `<div class="line"><label>${pick(u)} ${esc(u.Name)}</label>
@@ -99,7 +91,7 @@ function draw(){
  ()=>card('รายละเอียดเครื่อง',lines(s.Specs)),
  ()=>card('สำรองและกู้คืน','<p>เก็บแพ็กเกจไดรเวอร์ภายนอกใน %LOCALAPPDATA%\\DriverBT\\Backups เลือกไฟล์ INF ที่ไว้ใจได้เพื่อให้ Windows พิจารณาติดตั้ง การกู้คืนอาจไม่เปลี่ยนรุ่นที่ใช้อยู่</p><div class="row">'+btn('backup','สำรองตอนนี้','primary')+btn('restore','กู้คืนจาก INF')+'</div>'),
  ()=>card('ประวัติ 300 เหตุการณ์ล่าสุด',btn('export','ส่งออกรายงาน JSON')+lines(s.history)),
- ()=>card('DriverBT 1.1.2','<div class="row">'+btn('check','ตรวจสอบรุ่นใหม่')+btn('link:DriverBT','ดาวน์โหลด DriverBT')+'</div>')+card('ค้นหาด้วยตนเองจากเว็บไซต์ทางการ','<div class="row">'+s.links.slice(0,-1).map(k=>btn('link:'+k,k)).join('')+'</div>')+card('รายการยกเว้น',s.ignored.map(id=>btn('ignore:'+id,'เลิกยกเว้น '+id)).join('')||'ไม่มี')
+ ()=>card('DriverBT 1.2.0','<div class="row">'+btn('check','ตรวจสอบรุ่นใหม่')+btn('link:DriverBT','ดาวน์โหลด DriverBT')+'</div>')+card('ค้นหาด้วยตนเองจากเว็บไซต์ทางการ','<div class="row">'+s.links.slice(0,-1).map(k=>btn('link:'+k,k)).join('')+'</div>')+card('รายการยกเว้น',s.ignored.map(id=>btn('ignore:'+id,'เลิกยกเว้น '+id)).join('')||'ไม่มี')
  ]
  $('section').innerHTML=views[page]()
  document.querySelectorAll('section button[data-do],input').forEach(el=>{if(s.busy)el.disabled=true})
