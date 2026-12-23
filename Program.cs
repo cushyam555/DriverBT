@@ -59,7 +59,7 @@ class Program:Form
         ignored=JsonSerializer.Deserialize<HashSet<string>>(Get("ignored")??"[]");
         history=JsonSerializer.Deserialize<List<string>>(Get("history")??"[]");
         engine=new Engine(Log,Root,Consent);
-        Text="DriverBT  •  1.1.1";
+        Text="DriverBT  •  1.1.2";
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         MinimumSize=new Size(760,540);
         StartPosition=FormStartPosition.CenterScreen;
@@ -205,10 +205,10 @@ class Program:Form
         try{
             if(action=="check"){
                 using var http=new HttpClient();
-                http.DefaultRequestHeaders.UserAgent.ParseAdd("DriverBT/1.1.1");
+                http.DefaultRequestHeaders.UserAgent.ParseAdd("DriverBT/1.1.2");
                 using var json=JsonDocument.Parse(await http.GetStringAsync("https://api.github.com/repos/cushyam555/DriverBT/releases/latest"));
                 var version=Version.Parse(json.RootElement.GetProperty("tag_name").GetString().TrimStart('v'));
-                Log(version>new Version(1,1,1)?$"มีรุ่น {version} เปิด DriverBT เพื่อดาวน์โหลด":"ใช้รุ่นล่าสุดแล้ว");return;
+                Log(version>new Version(1,1,2)?$"มีรุ่น {version} เปิด DriverBT เพื่อดาวน์โหลด":"ใช้รุ่นล่าสุดแล้ว");return;
             }
             await Task.Run(()=>{
                 switch(action){

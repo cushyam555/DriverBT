@@ -47,13 +47,31 @@ class Engine(Action<string> status,string root,Func<string,string,bool> consent)
         }
     }
     static dynamic Com(string name)=>Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update."+name,true));
+    static bool NonFirmware(string title)=>!System.Text.RegularExpressions.Regex.IsMatch(title,@"firmware|bios|uefi",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
     public static bool Allowed(string kind,string title) =>
         new[]{"Display","Net","Media","Bluetooth","Camera","Image","Printer","AudioEndpoint","HIDClass"}.Contains(kind,StringComparer.OrdinalIgnoreCase)
-        && !System.Text.RegularExpressions.Regex.IsMatch(title,@"firmware|bios|uefi",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        && NonFirmware(title);
     static bool Manual(string kind,string title) =>
         new[]{"Extension","SoftwareComponent","Monitor","Mouse","Keyboard","USBDevice","Biometric","Sensor","SmartCardReader","WPD","PrintQueue"}.Contains(kind,StringComparer.OrdinalIgnoreCase)
-        && !System.Text.RegularExpressions.Regex.IsMatch(title,@"firmware|bios|uefi",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        && NonFirmware(title);
 
+    // WUA often returns only VEN/DEV while PnP exposes a subsystem or revision suffix.
+    internal static bool MatchesPci(Driver d,string key) =>
+        d.Hardware.Append(d.Id).Any(h=>h.Equals(key,StringComparison.OrdinalIgnoreCase)
+            || h.StartsWith(key+"&",StringComparison.OrdinalIgnoreCase)
+            || h.StartsWith(key+@"\",StringComparison.OrdinalIgnoreCase));
+
+    internal bool MissingXeon(string key,string title){
+        if(!System.Text.RegularExpressions.Regex.IsMatch(key,@"^PCI\\VEN_8086&DEV_6F[0-9A-F]{2}$",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase))return false;
+        if(!title.StartsWith("Intel",StringComparison.OrdinalIgnoreCase)
+           || !title.Contains("Xeon",StringComparison.OrdinalIgnoreCase)
+           || !title.TrimEnd().EndsWith(" "+key[^4..],StringComparison.OrdinalIgnoreCase)
+           || !NonFirmware(title))return false;
+        var matches=Drivers.Where(d=>MatchesPci(d,key)).ToList();
+        return matches.Count>0 && matches.All(d=>d.State=="ขาดหาย");
+    }
+    static bool Other(string kind)=>kind.Equals("OtherHardware",StringComparison.OrdinalIgnoreCase);
     readonly Dictionary<string,object> cache=new();
     object session;
     Task<(object session,object result)> searchTask;
@@ -92,23 +110,31 @@ class Engine(Action<string> status,string root,Func<string,string,bool> consent)
             dynamic u=items[i];
             string id=u.Identity.UpdateID,kind=((string)u.DriverClass??"").Trim(),title=u.Title;
             if(!cache.TryAdd(id,u))continue;
-            bool automatic=Allowed(kind,title);
+            string hardware=((string)u.DriverHardwareID??"").Trim();
+            bool automatic=Allowed(kind,title) || (Other(kind)&&MissingXeon(hardware,title));
             bool selectable=automatic||Manual(kind,title);
             string reason="";
-            if(!selectable) reason=$"ไม่รองรับประเภท {kind} หรือเป็นเฟิร์มแวร์ ให้ตรวจใน Windows Update";
+            if(!selectable) reason=Other(kind)
+                ?"ไม่พบคู่ Intel Xeon ที่ยืนยันได้ว่าขาดไดรเวอร์ (รหัส 28) · ตรวจใน Windows Update"
+                :$"ข้ามตามเกณฑ์ความปลอดภัย ({kind}) · ตรวจใน Windows Update";
             else if(u.InstallationBehavior.CanRequestUserInput){
                 selectable=false;reason="ต้องโต้ตอบกับตัวติดตั้ง ให้เปิด Windows Update";
             }else if(!u.EulaAccepted)reason="ต้องอ่านและยอมรับข้อตกลงก่อนติดตั้ง";
             else if(!automatic)reason="ต้องเลือกติดตั้งเอง";
-            found.Add(new(id,title,kind,u.DriverHardwareID??"",Convert.ToDateTime(u.DriverVerDate).ToString("yyyy-MM-dd"),selectable,automatic&&reason=="",reason));
+            found.Add(new(id,title,kind,hardware,Convert.ToDateTime(u.DriverVerDate).ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture),selectable,automatic&&reason=="",reason));
         }
-        Updates=found;
+        var ambiguous=found.Where(x=>Other(x.Kind)).GroupBy(x=>x.Hardware,StringComparer.OrdinalIgnoreCase)
+            .Where(g=>g.Count()>1).Select(g=>g.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Updates=found.Select(x=>Other(x.Kind)&&ambiguous.Contains(x.Hardware)
+            ?x with{Safe=false,Auto=false,Reason="พบหลายแพ็กเกจสำหรับรหัสเดียวกัน ให้ Windows Update เลือก"}:x)
+            .OrderByDescending(x=>x.Auto).ThenByDescending(x=>x.Safe).ToList();
         scannedAt=DateTime.UtcNow;
         Scanned=true;
     }
     public void Run(bool install,HashSet<string> selected,HashSet<string> ignored)
     {
         if(install && restart){status("โปรดเริ่มระบบใหม่ก่อนอัปเดตต่อ");return;}
+        bool cached=Scanned;
         if(!install || !Scanned){
             if(selected!=null){status("โปรดสแกนใหม่แล้วเลือกรายการ");return;}
             Scan();
@@ -124,6 +150,13 @@ class Engine(Action<string> status,string root,Func<string,string,bool> consent)
         if(!install)return;
         if(pending.Count==0){
             status(Updates.Count==0?"Windows Update ไม่พบไดรเวอร์ใหม่":"ไม่มีรายการที่ติดตั้งได้ในโหมดนี้ · "+summary+" · ดูเหตุผลด้านล่าง");return;
+        }
+        if(cached && pending.Any(x=>Other(x.Kind))){
+            Inventory();
+            if(pending.Any(x=>Other(x.Kind)&&!MissingXeon(x.Hardware,x.Name))){
+                Scanned=false;Updates=[];cache.Clear();
+                status("สถานะอุปกรณ์เปลี่ยน โปรดสแกนใหม่");return;
+            }
         }
         dynamic current=session;
         dynamic installer=current.CreateUpdateInstaller();

@@ -49,12 +49,16 @@ function showStatus(text,working){
 }
 function home(){
  const missing=s.Drivers.filter(d=>d.State==='ขาดหาย')
+ const paired=new Set()
  const rows=s.Updates.map(u=>{
-  const matches=s.Drivers.filter(d=>u.Hardware && d.Hardware?.some(x=>x.toUpperCase()===u.Hardware.toUpperCase()))
+  const key=u.Hardware?.toUpperCase()
+  const xeon=u.Safe&&u.Kind?.toLowerCase()==='otherhardware'
+  const matches=s.Drivers.filter(d=>key && [...(d.Hardware||[]),d.Id||''].some(x=>x.toUpperCase()===key || xeon&&x.toUpperCase().startsWith(key+'&')))
+  if(xeon)matches.forEach(d=>paired.add(d))
   const d=matches.length===1?matches[0]:null
-  return [d?.Name||u.Name,d?.Version,s.ignored.includes(u.Id)?'ยกเว้น':u.Auto?'มีอัปเดต':u.Safe?'เลือกเอง':'ดูเหตุผล',u.Name,u]
+  return [xeon?u.Name:d?.Name||u.Name,d?.Version,s.ignored.includes(u.Id)?'ยกเว้น':u.Auto?'มีอัปเดต':u.Safe?'เลือกเอง':'ดูเหตุผล',u.Name,u]
  })
- for(const d of missing)rows.push([d.Name,'—','ขาดหาย',d.Id])
+ for(const d of missing)if(!paired.has(d))rows.push([d.Name,'—','ขาดหาย',d.Id])
  const stats=[['CPU',s.Cpu],['RAM',s.Ram],['GPU',s.Gpu]]
  return `<article class="pc"><div class="row"><svg viewBox="0 0 24 24"><path d="${icons[2]}"/></svg>
  <div><h1>${esc(s.Host||'ข้อมูลเครื่อง')}</h1><p>${esc(s.OS)}</p></div><button class="primary" data-page="2">ดูข้อมูลเครื่อง ›</button></div>
@@ -91,11 +95,11 @@ function draw(){
  }).join('')||(scanned?'ไม่มีรายการในผลล่าสุด':'ยังไม่มีผลสแกน')))
  const views=[
  home,
- ()=>updates()+card('อุปกรณ์ทั้งหมด · '+total,'<input type="search" placeholder="ค้นหาชื่ออุปกรณ์หรือรหัส">'+[...s.Drivers].sort((a,b)=>Number(a.State==='ปกติ')-Number(b.State==='ปกติ')).map(d=>`<details><summary><i class="${d.State==='ปกติ'?'good':'bad'}">${esc(d.State)}</i><span>${esc(d.Name)}</span></summary>${esc(d.Vendor)} · รุ่น ${esc(d.Version)}<p>${esc(d.Id)}</p></details>`).join('')),
+ ()=>updates()+card('อุปกรณ์ทั้งหมด · '+total,'<input type="search" placeholder="ค้นหาชื่ออุปกรณ์หรือรหัส">'+[...s.Drivers].sort((a,b)=>Number(a.State==='ปกติ')-Number(b.State==='ปกติ')).map(d=>`<details><summary><i class="${d.State==='ปกติ'?'good':'bad'}">${esc(d.State)}</i><span>${esc(d.Name)} ${d.State==='ขาดหาย'?esc(d.Id?.split('&').find(x=>x.startsWith('DEV_'))):''}</span></summary>${esc(d.Vendor)} · รุ่น ${esc(d.Version)}<p>${esc(d.Id)}</p></details>`).join('')),
  ()=>card('รายละเอียดเครื่อง',lines(s.Specs)),
  ()=>card('สำรองและกู้คืน','<p>เก็บแพ็กเกจไดรเวอร์ภายนอกใน %LOCALAPPDATA%\\DriverBT\\Backups เลือกไฟล์ INF ที่ไว้ใจได้เพื่อให้ Windows พิจารณาติดตั้ง การกู้คืนอาจไม่เปลี่ยนรุ่นที่ใช้อยู่</p><div class="row">'+btn('backup','สำรองตอนนี้','primary')+btn('restore','กู้คืนจาก INF')+'</div>'),
  ()=>card('ประวัติ 300 เหตุการณ์ล่าสุด',btn('export','ส่งออกรายงาน JSON')+lines(s.history)),
- ()=>card('DriverBT 1.1.1','<div class="row">'+btn('check','ตรวจสอบรุ่นใหม่')+btn('link:DriverBT','ดาวน์โหลด DriverBT')+'</div>')+card('ค้นหาด้วยตนเองจากเว็บไซต์ทางการ','<div class="row">'+s.links.slice(0,-1).map(k=>btn('link:'+k,k)).join('')+'</div>')+card('รายการยกเว้น',s.ignored.map(id=>btn('ignore:'+id,'เลิกยกเว้น '+id)).join('')||'ไม่มี')
+ ()=>card('DriverBT 1.1.2','<div class="row">'+btn('check','ตรวจสอบรุ่นใหม่')+btn('link:DriverBT','ดาวน์โหลด DriverBT')+'</div>')+card('ค้นหาด้วยตนเองจากเว็บไซต์ทางการ','<div class="row">'+s.links.slice(0,-1).map(k=>btn('link:'+k,k)).join('')+'</div>')+card('รายการยกเว้น',s.ignored.map(id=>btn('ignore:'+id,'เลิกยกเว้น '+id)).join('')||'ไม่มี')
  ]
  $('section').innerHTML=views[page]()
  document.querySelectorAll('section button[data-do],input').forEach(el=>{if(s.busy)el.disabled=true})
