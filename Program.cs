@@ -58,7 +58,7 @@ class Program:Form
         ignored=JsonSerializer.Deserialize<HashSet<string>>(Get("ignored")??"[]");
         history=JsonSerializer.Deserialize<List<string>>(Get("history")??"[]");
         engine=new Engine(Log,Root,Consent);
-        Text="DriverBT  •  1.2.0";
+        Text="DriverBT  •  1.3.0";
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         MinimumSize=new Size(760,540);
         StartPosition=FormStartPosition.CenterScreen;
@@ -149,7 +149,7 @@ class Program:Form
         w.NavigationCompleted+=(_,_)=>w.NavigationStarting+=(_,e)=>e.Cancel=true;
     }
     void Render()=>view.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new{
-        dark,busy,message,ignored,history,links=links.Keys,engine.Drivers,engine.Specs,engine.Updates,engine.Host,engine.OS,engine.Cpu,engine.Ram,engine.Gpu,engine.Scanned
+        dark,busy,message,ignored,history,links=links.Keys,engine.Drivers,engine.Specs,engine.Updates,engine.Host,engine.OS,engine.Cpu,engine.Ram,engine.Gpu,engine.Scanned,engine.PackUrl,engine.Manufacturer,engine.Model,engine.Board,local=engine.Folder.Length>0
     }));
     void Log(string text){
         if(InvokeRequired){Invoke(()=>Log(text));return;}
@@ -173,10 +173,48 @@ class Program:Form
         box.CancelButton=skip;
         return box.ShowDialog(this)==DialogResult.OK;
     }
+    void ReportDialog(){
+        string report=engine.Report();
+        using var box=new Form{Text="รายงานข้อผิดพลาด · ตรวจข้อมูลก่อนแชร์",Size=new Size(800,600),StartPosition=FormStartPosition.CenterParent};
+        var body=new TextBox{Multiline=true,ReadOnly=true,Dock=DockStyle.Fill,ScrollBars=ScrollBars.Vertical,Text=report};
+        var bar=new FlowLayoutPanel{Dock=DockStyle.Bottom,AutoSize=true,Padding=new Padding(8)};
+        var copy=new Button{Text="คัดลอกรายงาน",AutoSize=true};
+        var save=new Button{Text="ส่งออก JSON",AutoSize=true};
+        var close=new Button{Text="ปิด",AutoSize=true,DialogResult=DialogResult.Cancel};
+        copy.Click+=(_,_)=>{
+            try{Clipboard.SetText(report);copy.Text="คัดลอกแล้ว";}
+            catch(Exception ex){MessageBox.Show(box,ex.Message);}
+        };
+        save.Click+=(_,_)=>{
+            using var dialog=new SaveFileDialog{Filter="JSON|*.json",FileName=$"DriverBT-{DateTime.Now:yyyyMMdd-HHmmss}.json"};
+            if(dialog.ShowDialog(box)!=DialogResult.OK)return;
+            try{File.WriteAllText(dialog.FileName,report);save.Text="บันทึกแล้ว";}
+            catch(Exception ex){MessageBox.Show(box,ex.Message);}
+        };
+        bar.Controls.AddRange([copy,save,close]);
+        box.Controls.Add(body);
+        box.Controls.Add(bar);
+        box.CancelButton=close;
+        box.ShowDialog(this);
+    }
     async Task DispatchCommand(string input){
         var parts=input.Split(':',2);
         string action=parts[0],arg=parts.ElementAtOrDefault(1)??"";
 
+        if(action=="report"){ReportDialog();return;}
+        if(action=="pack"){
+            if(Uri.TryCreate(engine.PackUrl,UriKind.Absolute,out var uri)&&uri.Scheme=="https"&&
+               (uri.Host is "downloads.dell.com" or "download.lenovo.com" or "ftp.hp.com")&&
+               MessageBox.Show(this,"ตรวจสอบรุ่นและรุ่นย่อย Windows ก่อนใช้ แพ็กเกจอาจมีขนาดหลาย GB\n"+uri,"เปิดลิงก์ผู้ผลิต",MessageBoxButtons.OKCancel)==DialogResult.OK)
+                Process.Start(new ProcessStartInfo(uri.AbsoluteUri){UseShellExecute=true});
+            return;
+        }
+        if(action=="folder"){
+            using var picker=new FolderBrowserDialog{Description="เลือกโฟลเดอร์ไดรเวอร์ที่แตกไฟล์จากผู้ผลิตที่เชื่อถือได้",UseDescriptionForTitle=true};
+            if(picker.ShowDialog(this)!=DialogResult.OK)return;
+            engine.Folder=picker.SelectedPath; action="scan";
+        }
+        if(action=="clearFolder"){engine.Folder="";action="scan";}
         if(action=="ignore"){
             if(!ignored.Remove(arg)&&engine.Updates.Any(x=>x.Id==arg))ignored.Add(arg);
             Save("ignored",ignored);return;
@@ -200,10 +238,10 @@ class Program:Form
         try{
             if(action=="check"){
                 using var http=new HttpClient();
-                http.DefaultRequestHeaders.UserAgent.ParseAdd("DriverBT/1.2.0");
+                http.DefaultRequestHeaders.UserAgent.ParseAdd("DriverBT/1.3.0");
                 using var json=JsonDocument.Parse(await http.GetStringAsync("https://api.github.com/repos/cushyam555/DriverBT/releases/latest"));
                 var version=Version.Parse(json.RootElement.GetProperty("tag_name").GetString().TrimStart('v'));
-                Log(version>new Version(1,2,0)?$"มีรุ่น {version} เปิด DriverBT เพื่อดาวน์โหลด":"ใช้รุ่นล่าสุดแล้ว");return;
+                Log(version>new Version(1,3,0)?$"มีรุ่น {version} เปิด DriverBT เพื่อดาวน์โหลด":"ใช้รุ่นล่าสุดแล้ว");return;
             }
             await Task.Run(()=>{
                 switch(action){
@@ -211,7 +249,7 @@ class Program:Form
                         engine.Inventory();
                         Log("พร้อมสแกน");
                         if(Smoke){
-                            if(engine.Drivers.Count==0) throw new Exception("Inventory failed");
+                            if(!Read("models.tsv").Contains("https://ftp.hp.com") || engine.Drivers.Count==0) throw new Exception("Inventory failed");
                             Environment.ExitCode=0;
                         }
                         break;
@@ -221,6 +259,6 @@ class Program:Form
                     case "restore":engine.Restore(inf);break;
                 }
             });
-        }catch(Exception e){Log($"ไม่สำเร็จ 0x{e.HResult:X8}  {e.Message}");}
+        }catch(Exception e){engine.Diagnostics.Add($"{action} {e.GetType().Name} 0x{e.HResult:X8}");Log($"ไม่สำเร็จ 0x{e.HResult:X8}  {e.Message}");}
     }
 }

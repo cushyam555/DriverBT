@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using System.Diagnostics;
 using System.Management;
 
@@ -29,13 +30,18 @@ class Engine(Action<string> status,string root,Func<string,string,bool> consent)
             foreach(var x in Query($"SELECT * FROM Win32_{table}")){
                 Specs.Add($"{x[column]}");
                 switch(table){
+                    case "BaseBoard":BoardMaker=$"{x["Manufacturer"]}";Board=$"{x[column]}";break;
                     case "ComputerSystem":
+                        Manufacturer=$"{x["Manufacturer"]}";Model=$"{x[column]}";
                         Ram=$"{Convert.ToDouble(x["TotalPhysicalMemory"])/1073741824:0.#} GB";
                         Specs.Add("RAM "+Ram);break;
                     case "Processor": Cpu=$"{x[column]}".Trim();break;
                     case "VideoController": Gpu=Gpu.Length==0?$"{x[column]}":Gpu+" / "+x[column];break;
                 }
             }
+        using(var stream=typeof(Engine).Assembly.GetManifestResourceStream("DriverBT.models.tsv")){
+            if(stream!=null)PackUrl=Lookup(new StreamReader(stream).ReadToEnd(),Manufacturer,Model,Board,Environment.OSVersion.Version.Build);
+        }
         var installed=new Dictionary<string,(string version,string vendor)>(StringComparer.OrdinalIgnoreCase);
         foreach(var x in Query("SELECT DeviceID,DriverVersion,DriverProviderName FROM Win32_PnPSignedDriver"))
             installed[$"{x["DeviceID"]}"]=($"{x["DriverVersion"]}",$"{x["DriverProviderName"]}");
@@ -73,59 +79,177 @@ class Engine(Action<string> status,string root,Func<string,string,bool> consent)
         Verify(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(inf),"broadwell-de.cat")),"bc1801b40fc652b1c04c24b7d8f00d90f7f8709a39d1a55e46b709bd88ae8bda");
         return inf;
     }
-    internal static string[] Targets(IEnumerable<Driver> drivers,string inf){
-        var keys=System.Text.RegularExpressions.Regex.Matches(inf,@"(?im)^%[^%]+%=Needs_NO_DRV,\s*,(PCI\\VEN_8086&DEV_6F[0-9A-F]{2})\s*$")
-            .Select(m=>m.Groups[1].Value).Distinct(StringComparer.OrdinalIgnoreCase);
-        return keys.Where(key=>drivers.Any(d=>d.State=="ขาดหาย" && (d.Id.StartsWith(key+"&",StringComparison.OrdinalIgnoreCase)
-            ||d.Hardware.Any(h=>h.Equals(key,StringComparison.OrdinalIgnoreCase)||h.StartsWith(key+"&",StringComparison.OrdinalIgnoreCase))))).ToArray();
+    public string Manufacturer="",Model="",Board="",BoardMaker="",PackUrl="",Folder="";
+    public List<string> Diagnostics=[];
+    public static string Lookup(string catalog,string manufacturer,string model,string board,int build){
+        string key;
+        if(manufacturer.Contains("Lenovo",StringComparison.OrdinalIgnoreCase)&&model.Length>=4)key="Lenovo\t"+model[..4];
+        else if(manufacturer.Contains("Dell",StringComparison.OrdinalIgnoreCase))key="Dell\t"+model;
+        else if(manufacturer.Equals("HP",StringComparison.OrdinalIgnoreCase)||manufacturer.StartsWith("Hewlett",StringComparison.OrdinalIgnoreCase))key="HP\t"+board;
+        else return "";
+        key+="\t"+(build>=22000?"11":"10")+"\t";
+        return catalog.Split('\n').FirstOrDefault(x=>x.StartsWith(key,StringComparison.OrdinalIgnoreCase))?[key.Length..].Trim()??"";
     }
+    static string DeviceKey(Driver d)=>string.Join("\\",d.Id.Split('\\').Take(2));
+    internal static IEnumerable<string> Keys(Driver d){
+        foreach(var key in d.Hardware.Append(DeviceKey(d))){
+            yield return key;
+            var m=Regex.Match(key,@"^(PCI\\VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4})(?:&|$)",RegexOptions.IgnoreCase);
+            if(m.Success)yield return m.Groups[1].Value;
+        }
+    }
+    internal static HashSet<string> InfIds(string text){
+        var ids=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach(string raw in text.Split('\n')){
+            var line=raw.Split(';')[0].Trim();
+            int equal=line.IndexOf('=');
+            if(equal<=0)continue;
+            foreach(var part in line[(equal+1)..].Split(',').Skip(1)){
+                var key=part.Trim().Trim('"');
+                if(key.Contains('\\'))ids.Add(key);
+            }
+        }
+        return ids;
+    }
+    internal static string[] Targets(IEnumerable<Driver> drivers,string inf){
+        var ids=InfIds(inf);
+        return drivers.Where(d=>d.State=="ขาดหาย").SelectMany(Keys).Where(ids.Contains).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+    public string Report(){
+        var issues=Drivers.Where(d=>d.State!="ปกติ").Select(d=>new{
+            Device=d.Name.Contains('\\')?DeviceKey(d):d.Name,d.State,d.Version,d.Vendor,
+            HardwareIds=Keys(d).Where(x=>x.Count(c=>c=='\\')==1).Distinct().Take(12),
+            Matches=Updates.Where(u=>Keys(d).Intersect(u.Hardware.Split(", "),StringComparer.OrdinalIgnoreCase).Any()).Select(u=>u.Name)
+        });
+        return System.Text.Json.JsonSerializer.Serialize(new{
+            App="DriverBT 1.3.0",Time=DateTimeOffset.Now,OS,Build=Environment.OSVersion.Version.ToString(),
+            Manufacturer,Model,BoardMaker,Board,Cpu,Ram,Gpu,Scanned,Devices=Drivers.Count,
+            Problems=issues,ModelPack=PackUrl.Length>0,LocalFolder=Folder.Length>0,Diagnostics
+        },new System.Text.Json.JsonSerializerOptions{WriteIndented=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping});
+    }
+    internal const string ClientUrl="https://downloadmirror.intel.com/925343/SetupChipset.exe";
+    internal record Part(string Name,int Offset,int Size,int Length);
+    internal record Bundle(Part Inf,Part Cat,string[] Ids);
+    internal static Bundle[] ClientIndex(){
+        using var stream=typeof(Engine).Assembly.GetManifestResourceStream("DriverBT.intel.json");
+        return System.Text.Json.JsonSerializer.Deserialize<Bundle[]>(stream);
+    }
+    internal static void ExtractClient(byte[] data,string path,Bundle[] bundles){
+        Verify(data,"f20b9f97e9a81e613d4d529aad5d3948f5e449998cd118c6def4037ca6536446");
+        foreach(var b in bundles){
+            string folder=Directory.CreateDirectory(Path.Combine(path,b.Inf.Offset.ToString())).FullName;
+            foreach(var entry in new[]{b.Inf,b.Cat}){
+                using var input=new MemoryStream(data,entry.Offset,entry.Size);
+                using var zip=new System.IO.Compression.DeflateStream(input,System.IO.Compression.CompressionMode.Decompress);
+                var output=new byte[entry.Length];
+                zip.ReadExactly(output);
+                File.WriteAllBytes(Path.Combine(folder,Path.GetFileName(entry.Name)),output);
+            }
+        }
+    }
+    byte[] clientCache;
     byte[] verifiedPackage;
     public volatile CancellationTokenSource SearchCancel;
     public void Run(bool install,HashSet<string> selected,HashSet<string> ignored){
-        Scanned=false; Updates=[];
+        Scanned=false; Updates=[];Diagnostics.Clear();
         Inventory();
-        if(!Drivers.Any(d=>d.State=="ขาดหาย" && d.Id.StartsWith(@"PCI\VEN_8086&DEV_6F",StringComparison.OrdinalIgnoreCase))){
-            Scanned=true;
-            status("ไม่พบอุปกรณ์ Intel 6Fxx รหัส 28 · รุ่นอื่นดูเว็บไซต์ผู้ผลิตในตั้งค่า");return;
+        var missing=Drivers.Where(d=>d.State=="ขาดหาย").ToList();
+        var keys=missing.SelectMany(Keys).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var paths=new Dictionary<string,string>();
+        void Index(string folder,bool local,string source="Dell"){
+            int skipped=0,count=0;
+            var options=new System.IO.EnumerationOptions{RecurseSubdirectories=true,IgnoreInaccessible=true,AttributesToSkip=FileAttributes.ReparsePoint};
+            foreach(var path in Directory.EnumerateFiles(folder,"*.inf",options)){
+                try{
+                    if(new FileInfo(path).Length>16000000){skipped++;continue;}
+                    var text=File.ReadAllText(path);
+                    count++;
+                    var cls=Regex.Match(text,@"(?im)^\s*Class\s*=\s*([\w-]+)").Groups[1].Value;
+                    if(!Regex.IsMatch(cls,local?"^(System|Display|Net|Media|Bluetooth|Camera|Image|Printer|HIDClass|Monitor|USBDevice|USB|Biometric|Sensor|Mouse|Keyboard|AudioEndpoint|SmartCardReader|WPD|Ports|SoftwareComponent)$":"^(System|USB)$",RegexOptions.IgnoreCase))continue;
+                    if(Regex.IsMatch(text,@"(?im)^\s*(Class\s*=\s*Firmware|FirmwareId\s*=)"))continue;
+                    var ids=InfIds(text).Where(keys.Contains).ToArray();
+                    if(ids.Length==0)continue;
+                    var id=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(path)));
+                    if(!paths.TryAdd(id,path))continue;
+                    var ver=Regex.Match(text,@"(?im)^\s*DriverVer\s*=\s*([^;\r\n]+)").Groups[1].Value.Trim();
+                    Updates.Add(new(id,Path.GetFileName(path),local?"INF ในเครื่อง · "+cls:source+" · "+cls,string.Join(", ",ids),ver,true,!local,local?"เลือกเอง · ตรวจสอบที่มาของโฟลเดอร์":"พบ Hardware ID ตรงกัน"));
+                }catch(Exception ex)when(ex is IOException or UnauthorizedAccessException){skipped++;}
+            }
+            Diagnostics.Add($"{(local?"Local":source)} INF={count} skipped={skipped}");
         }
-        string dir=Directory.CreateTempSubdirectory("DriverBT-").FullName;
+        var dir=Directory.CreateTempSubdirectory("DriverBT-").FullName;
         try{
-            var bytes=verifiedPackage;
-            if(bytes==null){
-                using var cancel=new CancellationTokenSource();
-                SearchCancel=cancel;
-                status("กำลังดาวน์โหลดจาก Dell");
-                using var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){
-                    Timeout=TimeSpan.FromMinutes(3),MaxResponseContentBufferSize=12000000};
-                bytes=http.GetByteArrayAsync(Source,cancel.Token).GetAwaiter().GetResult();
-                cancel.Token.ThrowIfCancellationRequested();
-                SearchCancel=null;
+            if(Folder.Length>0 && keys.Count>0){status("กำลังจับคู่ INF ในเครื่อง");Index(Folder,true);}
+            var online=ClientIndex();
+            if(keys.Any(k=>!online.Any(b=>b.Ids.Contains(k,StringComparer.OrdinalIgnoreCase)) && k.Length==21 && k.StartsWith(@"PCI\VEN_8086&DEV_",StringComparison.OrdinalIgnoreCase))){
+                try{
+                    using var cancel=new CancellationTokenSource();
+                    SearchCancel=cancel;
+                    if(verifiedPackage==null){
+                        status("กำลังดาวน์โหลดจาก Dell");
+                        using var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=TimeSpan.FromMinutes(3),MaxResponseContentBufferSize=12000000};
+                        verifiedPackage=http.GetByteArrayAsync(Source,cancel.Token).GetAwaiter().GetResult();
+                        cancel.Token.ThrowIfCancellationRequested();
+                    }
+                    SearchCancel=null;
+                    status("ตรวจสอบและจับคู่แพ็กเกจ Intel");
+                    Extract(verifiedPackage,dir);
+                    Index(dir,false);
+                }catch(OperationCanceledException){status("ยกเลิกการดาวน์โหลดหรือหมดเวลา");return;}
+                catch(Exception ex){
+                    verifiedPackage=null;
+                    Diagnostics.Add($"Dell {ex.GetType().Name} 0x{ex.HResult:X8}");
+                    status("อ่านแพ็กเกจ Dell ไม่สำเร็จ "+ex.Message);
+                }finally{SearchCancel=null;}
             }
-            status("ตรวจสอบแพ็กเกจ Intel และจับคู่รหัส PCI");
-            var inf=Extract(bytes,dir);
-            verifiedPackage=bytes;
-            string content=File.ReadAllText(inf);
-            var ids=Targets(Drivers,content);
+            var client=online.Where(b=>b.Ids.Any(keys.Contains)).ToArray();
+            if(client.Length>0){
+                try{
+                    using var cancel=new CancellationTokenSource();
+                    SearchCancel=cancel;
+                    if(clientCache==null){
+                        status("กำลังดาวน์โหลดจาก Intel");
+                        using var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=TimeSpan.FromMinutes(5),MaxResponseContentBufferSize=104000000};
+                        clientCache=http.GetByteArrayAsync(ClientUrl,cancel.Token).GetAwaiter().GetResult();
+                        cancel.Token.ThrowIfCancellationRequested();
+                    }
+                    SearchCancel=null;
+                    var path=Path.Combine(dir,"client");
+                    ExtractClient(clientCache,path,client);
+                    Index(path,false,"Intel");
+                }catch(OperationCanceledException){status("ยกเลิกการดาวน์โหลดหรือหมดเวลา");return;}
+                catch(Exception ex){
+                    clientCache=null;
+                    Diagnostics.Add($"Intel {ex.GetType().Name} 0x{ex.HResult:X8}");
+                }finally{SearchCancel=null;}
+            }
             Scanned=true;
-            if(ids.Length==0){status("แพ็กเกจ Dell ไม่มีรหัสอุปกรณ์ที่ตรงกัน");return;}
-            const string name="Intel Broadwell-DE · 10.1.2.10";
-            Updates=[new(Package,name,"Dell YV36W",string.Join(", ",ids),"2015-08-07",true,true,"แพ็กเกจชิปเซ็ตสำหรับ "+ids.Length+" รหัส PCI")];
-            if(!install||ignored.Contains(Package)||selected!=null&&!selected.Contains(Package)){
-                status(ignored.Contains(Package)?"ยกเว้นแพ็กเกจนี้ไว้":"พบแพ็กเกจจาก Dell สำหรับ "+ids.Length+" รหัส");return;
+            string summary=$"ตรวจ {Drivers.Count} อุปกรณ์ · ขาด {missing.Count} · พบ {Updates.Count} แพ็กเกจ";
+            if(Diagnostics.Any(x=>x.Contains("0x")))summary+=" · บางแหล่งขัดข้อง ดูรายงาน";
+            Diagnostics.Add(summary);
+            var pending=Updates.Where(u=>!ignored.Contains(u.Id)&&(selected==null?u.Auto:selected.Contains(u.Id))).ToList();
+            if(!install||pending.Count==0){status(summary+(install?" · ไม่มีรายการที่เลือกติดตั้งได้":""));return;}
+            if(pending.SelectMany(u=>u.Hardware.Split(", ")).GroupBy(x=>x,StringComparer.OrdinalIgnoreCase).Any(g=>g.Count()>1)){
+                status("พบหลายแพ็กเกจตรงกับรหัสเดียวกัน โปรดเลือกทีละแพ็กเกจ");return;
             }
-            if(!consent(name,"แพ็กเกจ Intel จาก Dell สำหรับ Windows 10 x64 ปี 2015 ใช้ระบุชื่ออุปกรณ์ชิปเซ็ต ไม่ใช่การเพิ่มประสิทธิภาพ\r\n\r\nWindows จะพิจารณา INF ทั้งแพ็กเกจสำหรับทุกอุปกรณ์ที่ตรงกัน อาจรวมอุปกรณ์อื่นนอกเหนือจากรายการด้านล่าง ตรวจสอบรุ่นเครื่องก่อนดำเนินการ\r\n\r\n"+string.Join("\r\n",ids)+"\r\n\r\n"+Source)){
+            if(!consent("ตรวจสอบแพ็กเกจ","Windows จะตรวจลายเซ็นและเลือกไดรเวอร์ตามอันดับ INF อาจมีผลต่อหลายอุปกรณ์ โปรดตรวจรุ่นเครื่องและแหล่งไฟล์ก่อนยืนยัน แพ็กเกจ Dell YV36W เป็นชิปเซ็ตรุ่นเก่าสำหรับ Windows 10\r\n\r\n"+string.Join("\r\n",pending.Select(u=>u.Kind+" · "+u.Name+" · "+u.Date+" · "+u.Hardware)))){
                 status("ยกเลิกก่อนติดตั้ง");return;
             }
             Backup();
-            status("กำลังเพิ่มแพ็กเกจด้วย PnPUtil");
-            int rc=Execute("pnputil.exe","/add-driver",inf,"/install");
-            if(rc!=0&&rc!=3010)throw new Exception($"PnPUtil ไม่สำเร็จ ({rc})");
+            int done=0;bool restart=false;
+            foreach(var u in pending){
+                string path=paths[u.Id];
+                Verify(File.ReadAllBytes(path),u.Id);
+                status("กำลังเพิ่ม "+u.Name);
+                int rc=Execute("pnputil.exe","/add-driver",path,"/install");
+                Diagnostics.Add($"{u.Name} PnPUtil={rc}");
+                if(rc==0||rc==3010)done++;
+                if(rc==3010){restart=true;break;}
+            }
             Inventory();
-            var remaining=Targets(Drivers,content);
-            if(remaining.Length==0)Updates=[];
-            status($"ส่งแพ็กเกจให้ Windows แล้ว · เหลือรหัสที่ขาด {remaining.Length}/{ids.Length}"+(rc==3010?" · โปรดเริ่มระบบใหม่":""));
-        }catch(OperationCanceledException){status("หยุดดาวน์โหลดหรือหมดเวลา");}
-        finally{SearchCancel=null;try{Directory.Delete(dir,true);}catch(IOException){}}
+            Updates=[];Scanned=false;
+            status($"PnPUtil รับ {done}/{pending.Count} แพ็กเกจ · ยังขาด {Drivers.Count(d=>d.State=="ขาดหาย")} อุปกรณ์"+(restart?" · โปรดเริ่มระบบใหม่":""));
+        }finally{try{Directory.Delete(dir,true);}catch(IOException){}}
     }
     static int Execute(string file,params string[] args){
         var p=new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,file)){UseShellExecute=false,CreateNoWindow=true};

@@ -1,0 +1,3047 @@
+[
+ {
+  "Inf": {
+   "Name": "alderlakesystem.inf",
+   "Offset": 14610175,
+   "Size": 1754,
+   "Length": 11910
+  },
+  "Cat": {
+   "Name": "alderlake.cat",
+   "Offset": 14602541,
+   "Size": 7567,
+   "Length": 15786
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4601",
+   "PCI\\VEN_8086&DEV_4602",
+   "PCI\\VEN_8086&DEV_4603",
+   "PCI\\VEN_8086&DEV_4609",
+   "PCI\\VEN_8086&DEV_460A",
+   "PCI\\VEN_8086&DEV_460D",
+   "PCI\\VEN_8086&DEV_4610",
+   "PCI\\VEN_8086&DEV_4614",
+   "PCI\\VEN_8086&DEV_4617",
+   "PCI\\VEN_8086&DEV_4618",
+   "PCI\\VEN_8086&DEV_4619",
+   "PCI\\VEN_8086&DEV_461A",
+   "PCI\\VEN_8086&DEV_461B",
+   "PCI\\VEN_8086&DEV_461C",
+   "PCI\\VEN_8086&DEV_461F",
+   "PCI\\VEN_8086&DEV_4621",
+   "PCI\\VEN_8086&DEV_4622",
+   "PCI\\VEN_8086&DEV_4623",
+   "PCI\\VEN_8086&DEV_4629",
+   "PCI\\VEN_8086&DEV_462D",
+   "PCI\\VEN_8086&DEV_462F",
+   "PCI\\VEN_8086&DEV_4630",
+   "PCI\\VEN_8086&DEV_4633",
+   "PCI\\VEN_8086&DEV_4637",
+   "PCI\\VEN_8086&DEV_463B",
+   "PCI\\VEN_8086&DEV_463D",
+   "PCI\\VEN_8086&DEV_463F",
+   "PCI\\VEN_8086&DEV_4640",
+   "PCI\\VEN_8086&DEV_4641",
+   "PCI\\VEN_8086&DEV_4643",
+   "PCI\\VEN_8086&DEV_4644",
+   "PCI\\VEN_8086&DEV_4648",
+   "PCI\\VEN_8086&DEV_4649",
+   "PCI\\VEN_8086&DEV_464C",
+   "PCI\\VEN_8086&DEV_464D",
+   "PCI\\VEN_8086&DEV_4650",
+   "PCI\\VEN_8086&DEV_4653",
+   "PCI\\VEN_8086&DEV_4660",
+   "PCI\\VEN_8086&DEV_4663",
+   "PCI\\VEN_8086&DEV_4664",
+   "PCI\\VEN_8086&DEV_4668",
+   "PCI\\VEN_8086&DEV_466B",
+   "PCI\\VEN_8086&DEV_466C",
+   "PCI\\VEN_8086&DEV_466E",
+   "PCI\\VEN_8086&DEV_4670",
+   "PCI\\VEN_8086&DEV_467D"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "alderlakesystemnorthpeak.inf",
+   "Offset": 14612005,
+   "Size": 1064,
+   "Length": 2854
+  },
+  "Cat": {
+   "Name": "alderlake.cat",
+   "Offset": 14602541,
+   "Size": 7567,
+   "Length": 15786
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_466F"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "alderlakepch-nsystem.inf",
+   "Offset": 14620851,
+   "Size": 1913,
+   "Length": 12815
+  },
+  "Cat": {
+   "Name": "alderlakepch-n.cat",
+   "Offset": 14613140,
+   "Size": 7634,
+   "Length": 16502
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_5480",
+   "PCI\\VEN_8086&DEV_5481",
+   "PCI\\VEN_8086&DEV_5482",
+   "PCI\\VEN_8086&DEV_5483",
+   "PCI\\VEN_8086&DEV_5484",
+   "PCI\\VEN_8086&DEV_5485",
+   "PCI\\VEN_8086&DEV_5486",
+   "PCI\\VEN_8086&DEV_5487",
+   "PCI\\VEN_8086&DEV_5488",
+   "PCI\\VEN_8086&DEV_5489",
+   "PCI\\VEN_8086&DEV_548A",
+   "PCI\\VEN_8086&DEV_548B",
+   "PCI\\VEN_8086&DEV_548C",
+   "PCI\\VEN_8086&DEV_548D",
+   "PCI\\VEN_8086&DEV_548E",
+   "PCI\\VEN_8086&DEV_548F",
+   "PCI\\VEN_8086&DEV_5490",
+   "PCI\\VEN_8086&DEV_5491",
+   "PCI\\VEN_8086&DEV_5492",
+   "PCI\\VEN_8086&DEV_5493",
+   "PCI\\VEN_8086&DEV_5494",
+   "PCI\\VEN_8086&DEV_5495",
+   "PCI\\VEN_8086&DEV_5496",
+   "PCI\\VEN_8086&DEV_5497",
+   "PCI\\VEN_8086&DEV_5498",
+   "PCI\\VEN_8086&DEV_5499",
+   "PCI\\VEN_8086&DEV_549A",
+   "PCI\\VEN_8086&DEV_549B",
+   "PCI\\VEN_8086&DEV_549C",
+   "PCI\\VEN_8086&DEV_549D",
+   "PCI\\VEN_8086&DEV_549E",
+   "PCI\\VEN_8086&DEV_549F",
+   "PCI\\VEN_8086&DEV_54A0",
+   "PCI\\VEN_8086&DEV_54A1",
+   "PCI\\VEN_8086&DEV_54A3",
+   "PCI\\VEN_8086&DEV_54A4",
+   "PCI\\VEN_8086&DEV_54AF",
+   "PCI\\VEN_8086&DEV_54B0",
+   "PCI\\VEN_8086&DEV_54B1",
+   "PCI\\VEN_8086&DEV_54B2",
+   "PCI\\VEN_8086&DEV_54B3",
+   "PCI\\VEN_8086&DEV_54B4",
+   "PCI\\VEN_8086&DEV_54B5",
+   "PCI\\VEN_8086&DEV_54B6",
+   "PCI\\VEN_8086&DEV_54B7",
+   "PCI\\VEN_8086&DEV_54B8",
+   "PCI\\VEN_8086&DEV_54B9",
+   "PCI\\VEN_8086&DEV_54BA",
+   "PCI\\VEN_8086&DEV_54BB",
+   "PCI\\VEN_8086&DEV_54BC",
+   "PCI\\VEN_8086&DEV_54BD",
+   "PCI\\VEN_8086&DEV_54BE",
+   "PCI\\VEN_8086&DEV_54BF",
+   "PCI\\VEN_8086&DEV_54EF"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "alderlakepch-nsystemnorthpeak.inf",
+   "Offset": 14622850,
+   "Size": 1071,
+   "Length": 2851
+  },
+  "Cat": {
+   "Name": "alderlakepch-n.cat",
+   "Offset": 14613140,
+   "Size": 7634,
+   "Length": 16502
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_54A6"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "alderlakepch-psystem.inf",
+   "Offset": 14641939,
+   "Size": 1926,
+   "Length": 13439
+  },
+  "Cat": {
+   "Name": "alderlakepch-p.cat",
+   "Offset": 14634129,
+   "Size": 7733,
+   "Length": 17049
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_5180",
+   "PCI\\VEN_8086&DEV_5181",
+   "PCI\\VEN_8086&DEV_5182",
+   "PCI\\VEN_8086&DEV_5183",
+   "PCI\\VEN_8086&DEV_5184",
+   "PCI\\VEN_8086&DEV_5185",
+   "PCI\\VEN_8086&DEV_5186",
+   "PCI\\VEN_8086&DEV_5187",
+   "PCI\\VEN_8086&DEV_5188",
+   "PCI\\VEN_8086&DEV_5189",
+   "PCI\\VEN_8086&DEV_518A",
+   "PCI\\VEN_8086&DEV_518B",
+   "PCI\\VEN_8086&DEV_518C",
+   "PCI\\VEN_8086&DEV_518D",
+   "PCI\\VEN_8086&DEV_518E",
+   "PCI\\VEN_8086&DEV_518F",
+   "PCI\\VEN_8086&DEV_5190",
+   "PCI\\VEN_8086&DEV_5191",
+   "PCI\\VEN_8086&DEV_5192",
+   "PCI\\VEN_8086&DEV_5193",
+   "PCI\\VEN_8086&DEV_5194",
+   "PCI\\VEN_8086&DEV_5195",
+   "PCI\\VEN_8086&DEV_5196",
+   "PCI\\VEN_8086&DEV_5197",
+   "PCI\\VEN_8086&DEV_5198",
+   "PCI\\VEN_8086&DEV_5199",
+   "PCI\\VEN_8086&DEV_519A",
+   "PCI\\VEN_8086&DEV_519B",
+   "PCI\\VEN_8086&DEV_519C",
+   "PCI\\VEN_8086&DEV_519D",
+   "PCI\\VEN_8086&DEV_519E",
+   "PCI\\VEN_8086&DEV_519F",
+   "PCI\\VEN_8086&DEV_51A0",
+   "PCI\\VEN_8086&DEV_51A1",
+   "PCI\\VEN_8086&DEV_51A3",
+   "PCI\\VEN_8086&DEV_51A4",
+   "PCI\\VEN_8086&DEV_51AF",
+   "PCI\\VEN_8086&DEV_51B0",
+   "PCI\\VEN_8086&DEV_51B1",
+   "PCI\\VEN_8086&DEV_51B2",
+   "PCI\\VEN_8086&DEV_51B3",
+   "PCI\\VEN_8086&DEV_51B4",
+   "PCI\\VEN_8086&DEV_51B5",
+   "PCI\\VEN_8086&DEV_51B6",
+   "PCI\\VEN_8086&DEV_51B7",
+   "PCI\\VEN_8086&DEV_51B8",
+   "PCI\\VEN_8086&DEV_51B9",
+   "PCI\\VEN_8086&DEV_51BA",
+   "PCI\\VEN_8086&DEV_51BB",
+   "PCI\\VEN_8086&DEV_51BC",
+   "PCI\\VEN_8086&DEV_51BD",
+   "PCI\\VEN_8086&DEV_51BE",
+   "PCI\\VEN_8086&DEV_51BF",
+   "PCI\\VEN_8086&DEV_51EF"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "alderlakepch-psystemlpss.inf",
+   "Offset": 14643946,
+   "Size": 1074,
+   "Length": 2861
+  },
+  "Cat": {
+   "Name": "alderlakepch-p.cat",
+   "Offset": 14634129,
+   "Size": 7733,
+   "Length": 17049
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_51FB"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "alderlakepch-psystemnorthpeak.inf",
+   "Offset": 14645106,
+   "Size": 1073,
+   "Length": 2859
+  },
+  "Cat": {
+   "Name": "alderlakepch-p.cat",
+   "Offset": 14634129,
+   "Size": 7733,
+   "Length": 17049
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_51A6"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "alderlakepch-ssystem.inf",
+   "Offset": 14664444,
+   "Size": 2220,
+   "Length": 16499
+  },
+  "Cat": {
+   "Name": "alderlakepch-s.cat",
+   "Offset": 14656394,
+   "Size": 7973,
+   "Length": 19861
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_7A80",
+   "PCI\\VEN_8086&DEV_7A81",
+   "PCI\\VEN_8086&DEV_7A82",
+   "PCI\\VEN_8086&DEV_7A83",
+   "PCI\\VEN_8086&DEV_7A84",
+   "PCI\\VEN_8086&DEV_7A85",
+   "PCI\\VEN_8086&DEV_7A86",
+   "PCI\\VEN_8086&DEV_7A87",
+   "PCI\\VEN_8086&DEV_7A88",
+   "PCI\\VEN_8086&DEV_7A89",
+   "PCI\\VEN_8086&DEV_7A8A",
+   "PCI\\VEN_8086&DEV_7A8B",
+   "PCI\\VEN_8086&DEV_7A8C",
+   "PCI\\VEN_8086&DEV_7A8D",
+   "PCI\\VEN_8086&DEV_7A8E",
+   "PCI\\VEN_8086&DEV_7A8F",
+   "PCI\\VEN_8086&DEV_7A90",
+   "PCI\\VEN_8086&DEV_7A91",
+   "PCI\\VEN_8086&DEV_7A92",
+   "PCI\\VEN_8086&DEV_7A93",
+   "PCI\\VEN_8086&DEV_7A94",
+   "PCI\\VEN_8086&DEV_7A95",
+   "PCI\\VEN_8086&DEV_7A96",
+   "PCI\\VEN_8086&DEV_7A97",
+   "PCI\\VEN_8086&DEV_7A98",
+   "PCI\\VEN_8086&DEV_7A99",
+   "PCI\\VEN_8086&DEV_7A9A",
+   "PCI\\VEN_8086&DEV_7A9B",
+   "PCI\\VEN_8086&DEV_7A9C",
+   "PCI\\VEN_8086&DEV_7A9D",
+   "PCI\\VEN_8086&DEV_7A9E",
+   "PCI\\VEN_8086&DEV_7A9F",
+   "PCI\\VEN_8086&DEV_7AA0",
+   "PCI\\VEN_8086&DEV_7AA1",
+   "PCI\\VEN_8086&DEV_7AA3",
+   "PCI\\VEN_8086&DEV_7AA4",
+   "PCI\\VEN_8086&DEV_7AA7",
+   "PCI\\VEN_8086&DEV_7AAF",
+   "PCI\\VEN_8086&DEV_7AB0",
+   "PCI\\VEN_8086&DEV_7AB1",
+   "PCI\\VEN_8086&DEV_7AB2",
+   "PCI\\VEN_8086&DEV_7AB3",
+   "PCI\\VEN_8086&DEV_7AB4",
+   "PCI\\VEN_8086&DEV_7AB5",
+   "PCI\\VEN_8086&DEV_7AB6",
+   "PCI\\VEN_8086&DEV_7AB7",
+   "PCI\\VEN_8086&DEV_7AB8",
+   "PCI\\VEN_8086&DEV_7AB9",
+   "PCI\\VEN_8086&DEV_7ABA",
+   "PCI\\VEN_8086&DEV_7ABB",
+   "PCI\\VEN_8086&DEV_7ABC",
+   "PCI\\VEN_8086&DEV_7ABD",
+   "PCI\\VEN_8086&DEV_7ABE",
+   "PCI\\VEN_8086&DEV_7ABF",
+   "PCI\\VEN_8086&DEV_7AC0",
+   "PCI\\VEN_8086&DEV_7AC1",
+   "PCI\\VEN_8086&DEV_7AC2",
+   "PCI\\VEN_8086&DEV_7AC3",
+   "PCI\\VEN_8086&DEV_7AC4",
+   "PCI\\VEN_8086&DEV_7AC5",
+   "PCI\\VEN_8086&DEV_7AC6",
+   "PCI\\VEN_8086&DEV_7AC7",
+   "PCI\\VEN_8086&DEV_7AC8",
+   "PCI\\VEN_8086&DEV_7AC9",
+   "PCI\\VEN_8086&DEV_7ACA",
+   "PCI\\VEN_8086&DEV_7ACB"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "alderlakepch-ssystemlpss.inf",
+   "Offset": 14666745,
+   "Size": 1435,
+   "Length": 6862
+  },
+  "Cat": {
+   "Name": "alderlakepch-s.cat",
+   "Offset": 14656394,
+   "Size": 7973,
+   "Length": 19861
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_7AA8",
+   "PCI\\VEN_8086&DEV_7AA9",
+   "PCI\\VEN_8086&DEV_7AAA",
+   "PCI\\VEN_8086&DEV_7AAB",
+   "PCI\\VEN_8086&DEV_7ACC",
+   "PCI\\VEN_8086&DEV_7ACD",
+   "PCI\\VEN_8086&DEV_7ACE",
+   "PCI\\VEN_8086&DEV_7ACF",
+   "PCI\\VEN_8086&DEV_7ADA",
+   "PCI\\VEN_8086&DEV_7ADB",
+   "PCI\\VEN_8086&DEV_7ADC",
+   "PCI\\VEN_8086&DEV_7ADD",
+   "PCI\\VEN_8086&DEV_7ADE",
+   "PCI\\VEN_8086&DEV_7ADF",
+   "PCI\\VEN_8086&DEV_7AEE",
+   "PCI\\VEN_8086&DEV_7AEF",
+   "PCI\\VEN_8086&DEV_7AF9",
+   "PCI\\VEN_8086&DEV_7AFA",
+   "PCI\\VEN_8086&DEV_7AFB",
+   "PCI\\VEN_8086&DEV_7AFC",
+   "PCI\\VEN_8086&DEV_7AFD",
+   "PCI\\VEN_8086&DEV_7AFE"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "alderlakepch-ssystemnorthpeak.inf",
+   "Offset": 14668266,
+   "Size": 1073,
+   "Length": 2859
+  },
+  "Cat": {
+   "Name": "alderlakepch-s.cat",
+   "Offset": 14656394,
+   "Size": 7973,
+   "Length": 19861
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_7AA6"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "apollolakesystem.inf",
+   "Offset": 14686629,
+   "Size": 1298,
+   "Length": 5046
+  },
+  "Cat": {
+   "Name": "apollolake.cat",
+   "Offset": 14678071,
+   "Size": 7275,
+   "Length": 12792
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_5AD4",
+   "PCI\\VEN_8086&DEV_5AD6",
+   "PCI\\VEN_8086&DEV_5AD7",
+   "PCI\\VEN_8086&DEV_5AD8",
+   "PCI\\VEN_8086&DEV_5AD9",
+   "PCI\\VEN_8086&DEV_5ADA",
+   "PCI\\VEN_8086&DEV_5ADB",
+   "PCI\\VEN_8086&DEV_5AE8",
+   "PCI\\VEN_8086&DEV_5AF0"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "arrowlakesystem.inf",
+   "Offset": 14695349,
+   "Size": 1500,
+   "Length": 8480
+  },
+  "Cat": {
+   "Name": "arrowlake.cat",
+   "Offset": 14687988,
+   "Size": 7294,
+   "Length": 13285
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_7700",
+   "PCI\\VEN_8086&DEV_7701",
+   "PCI\\VEN_8086&DEV_7702",
+   "PCI\\VEN_8086&DEV_7703",
+   "PCI\\VEN_8086&DEV_7704",
+   "PCI\\VEN_8086&DEV_7705",
+   "PCI\\VEN_8086&DEV_7706",
+   "PCI\\VEN_8086&DEV_7707",
+   "PCI\\VEN_8086&DEV_7708",
+   "PCI\\VEN_8086&DEV_7709",
+   "PCI\\VEN_8086&DEV_770A",
+   "PCI\\VEN_8086&DEV_770B",
+   "PCI\\VEN_8086&DEV_770C",
+   "PCI\\VEN_8086&DEV_770D",
+   "PCI\\VEN_8086&DEV_770E",
+   "PCI\\VEN_8086&DEV_770F",
+   "PCI\\VEN_8086&DEV_7711",
+   "PCI\\VEN_8086&DEV_7712",
+   "PCI\\VEN_8086&DEV_7713",
+   "PCI\\VEN_8086&DEV_7714",
+   "PCI\\VEN_8086&DEV_7715",
+   "PCI\\VEN_8086&DEV_7716",
+   "PCI\\VEN_8086&DEV_7717",
+   "PCI\\VEN_8086&DEV_7718",
+   "PCI\\VEN_8086&DEV_7719",
+   "PCI\\VEN_8086&DEV_771A",
+   "PCI\\VEN_8086&DEV_771B",
+   "PCI\\VEN_8086&DEV_771C",
+   "PCI\\VEN_8086&DEV_771D",
+   "PCI\\VEN_8086&DEV_771E",
+   "PCI\\VEN_8086&DEV_771F",
+   "PCI\\VEN_8086&DEV_7722",
+   "PCI\\VEN_8086&DEV_7723",
+   "PCI\\VEN_8086&DEV_7771"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cannonlake-hsystem.inf",
+   "Offset": 14706225,
+   "Size": 2139,
+   "Length": 15519
+  },
+  "Cat": {
+   "Name": "cannonlake-h.cat",
+   "Offset": 14696916,
+   "Size": 8077,
+   "Length": 19500
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A300",
+   "PCI\\VEN_8086&DEV_A301",
+   "PCI\\VEN_8086&DEV_A302",
+   "PCI\\VEN_8086&DEV_A303",
+   "PCI\\VEN_8086&DEV_A304",
+   "PCI\\VEN_8086&DEV_A305",
+   "PCI\\VEN_8086&DEV_A306",
+   "PCI\\VEN_8086&DEV_A307",
+   "PCI\\VEN_8086&DEV_A308",
+   "PCI\\VEN_8086&DEV_A309",
+   "PCI\\VEN_8086&DEV_A30A",
+   "PCI\\VEN_8086&DEV_A30B",
+   "PCI\\VEN_8086&DEV_A30C",
+   "PCI\\VEN_8086&DEV_A30D",
+   "PCI\\VEN_8086&DEV_A30E",
+   "PCI\\VEN_8086&DEV_A30F",
+   "PCI\\VEN_8086&DEV_A310",
+   "PCI\\VEN_8086&DEV_A311",
+   "PCI\\VEN_8086&DEV_A312",
+   "PCI\\VEN_8086&DEV_A313",
+   "PCI\\VEN_8086&DEV_A314",
+   "PCI\\VEN_8086&DEV_A315",
+   "PCI\\VEN_8086&DEV_A316",
+   "PCI\\VEN_8086&DEV_A317",
+   "PCI\\VEN_8086&DEV_A318",
+   "PCI\\VEN_8086&DEV_A319",
+   "PCI\\VEN_8086&DEV_A31A",
+   "PCI\\VEN_8086&DEV_A31B",
+   "PCI\\VEN_8086&DEV_A31C",
+   "PCI\\VEN_8086&DEV_A31D",
+   "PCI\\VEN_8086&DEV_A31E",
+   "PCI\\VEN_8086&DEV_A31F",
+   "PCI\\VEN_8086&DEV_A320",
+   "PCI\\VEN_8086&DEV_A321",
+   "PCI\\VEN_8086&DEV_A323",
+   "PCI\\VEN_8086&DEV_A324",
+   "PCI\\VEN_8086&DEV_A32C",
+   "PCI\\VEN_8086&DEV_A32D",
+   "PCI\\VEN_8086&DEV_A32E",
+   "PCI\\VEN_8086&DEV_A32F",
+   "PCI\\VEN_8086&DEV_A330",
+   "PCI\\VEN_8086&DEV_A331",
+   "PCI\\VEN_8086&DEV_A332",
+   "PCI\\VEN_8086&DEV_A333",
+   "PCI\\VEN_8086&DEV_A334",
+   "PCI\\VEN_8086&DEV_A335",
+   "PCI\\VEN_8086&DEV_A336",
+   "PCI\\VEN_8086&DEV_A337",
+   "PCI\\VEN_8086&DEV_A338",
+   "PCI\\VEN_8086&DEV_A339",
+   "PCI\\VEN_8086&DEV_A33A",
+   "PCI\\VEN_8086&DEV_A33B",
+   "PCI\\VEN_8086&DEV_A33C",
+   "PCI\\VEN_8086&DEV_A33D",
+   "PCI\\VEN_8086&DEV_A33E",
+   "PCI\\VEN_8086&DEV_A33F",
+   "PCI\\VEN_8086&DEV_A340",
+   "PCI\\VEN_8086&DEV_A341",
+   "PCI\\VEN_8086&DEV_A342",
+   "PCI\\VEN_8086&DEV_A343"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cannonlake-hsystemlpss.inf",
+   "Offset": 14708441,
+   "Size": 1289,
+   "Length": 4739
+  },
+  "Cat": {
+   "Name": "cannonlake-h.cat",
+   "Offset": 14696916,
+   "Size": 8077,
+   "Length": 19500
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A328",
+   "PCI\\VEN_8086&DEV_A329",
+   "PCI\\VEN_8086&DEV_A32A",
+   "PCI\\VEN_8086&DEV_A32B",
+   "PCI\\VEN_8086&DEV_A347",
+   "PCI\\VEN_8086&DEV_A368",
+   "PCI\\VEN_8086&DEV_A369",
+   "PCI\\VEN_8086&DEV_A36A",
+   "PCI\\VEN_8086&DEV_A36B",
+   "PCI\\VEN_8086&DEV_A37B"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cannonlake-hsystemnorthpeak.inf",
+   "Offset": 14709812,
+   "Size": 1072,
+   "Length": 2857
+  },
+  "Cat": {
+   "Name": "cannonlake-h.cat",
+   "Offset": 14696916,
+   "Size": 8077,
+   "Length": 19500
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A326"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cannonlake-hsystemthermal.inf",
+   "Offset": 14710964,
+   "Size": 1072,
+   "Length": 2864
+  },
+  "Cat": {
+   "Name": "cannonlake-h.cat",
+   "Offset": 14696916,
+   "Size": 8077,
+   "Length": 19500
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A379"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cannonlake-lpsystem.inf",
+   "Offset": 14721375,
+   "Size": 1958,
+   "Length": 15420
+  },
+  "Cat": {
+   "Name": "cannonlake-lp.cat",
+   "Offset": 14712105,
+   "Size": 8003,
+   "Length": 19032
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_9D80",
+   "PCI\\VEN_8086&DEV_9D81",
+   "PCI\\VEN_8086&DEV_9D82",
+   "PCI\\VEN_8086&DEV_9D83",
+   "PCI\\VEN_8086&DEV_9D84",
+   "PCI\\VEN_8086&DEV_9D85",
+   "PCI\\VEN_8086&DEV_9D86",
+   "PCI\\VEN_8086&DEV_9D87",
+   "PCI\\VEN_8086&DEV_9D88",
+   "PCI\\VEN_8086&DEV_9D89",
+   "PCI\\VEN_8086&DEV_9D8A",
+   "PCI\\VEN_8086&DEV_9D8B",
+   "PCI\\VEN_8086&DEV_9D8C",
+   "PCI\\VEN_8086&DEV_9D8D",
+   "PCI\\VEN_8086&DEV_9D8E",
+   "PCI\\VEN_8086&DEV_9D8F",
+   "PCI\\VEN_8086&DEV_9D90",
+   "PCI\\VEN_8086&DEV_9D91",
+   "PCI\\VEN_8086&DEV_9D92",
+   "PCI\\VEN_8086&DEV_9D93",
+   "PCI\\VEN_8086&DEV_9D94",
+   "PCI\\VEN_8086&DEV_9D95",
+   "PCI\\VEN_8086&DEV_9D96",
+   "PCI\\VEN_8086&DEV_9D97",
+   "PCI\\VEN_8086&DEV_9D98",
+   "PCI\\VEN_8086&DEV_9D99",
+   "PCI\\VEN_8086&DEV_9D9A",
+   "PCI\\VEN_8086&DEV_9D9B",
+   "PCI\\VEN_8086&DEV_9D9C",
+   "PCI\\VEN_8086&DEV_9D9D",
+   "PCI\\VEN_8086&DEV_9D9E",
+   "PCI\\VEN_8086&DEV_9D9F",
+   "PCI\\VEN_8086&DEV_9DA0",
+   "PCI\\VEN_8086&DEV_9DA1",
+   "PCI\\VEN_8086&DEV_9DA3",
+   "PCI\\VEN_8086&DEV_9DA4",
+   "PCI\\VEN_8086&DEV_9DB0",
+   "PCI\\VEN_8086&DEV_9DB1",
+   "PCI\\VEN_8086&DEV_9DB2",
+   "PCI\\VEN_8086&DEV_9DB3",
+   "PCI\\VEN_8086&DEV_9DB4",
+   "PCI\\VEN_8086&DEV_9DB5",
+   "PCI\\VEN_8086&DEV_9DB6",
+   "PCI\\VEN_8086&DEV_9DB7",
+   "PCI\\VEN_8086&DEV_9DB8",
+   "PCI\\VEN_8086&DEV_9DB9",
+   "PCI\\VEN_8086&DEV_9DBA",
+   "PCI\\VEN_8086&DEV_9DBB",
+   "PCI\\VEN_8086&DEV_9DBC",
+   "PCI\\VEN_8086&DEV_9DBD",
+   "PCI\\VEN_8086&DEV_9DBE",
+   "PCI\\VEN_8086&DEV_9DBF"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cannonlake-lpsystemlpss.inf",
+   "Offset": 14723412,
+   "Size": 1281,
+   "Length": 4975
+  },
+  "Cat": {
+   "Name": "cannonlake-lp.cat",
+   "Offset": 14712105,
+   "Size": 8003,
+   "Length": 19032
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_9DA8",
+   "PCI\\VEN_8086&DEV_9DA9",
+   "PCI\\VEN_8086&DEV_9DAA",
+   "PCI\\VEN_8086&DEV_9DAB",
+   "PCI\\VEN_8086&DEV_9DC5",
+   "PCI\\VEN_8086&DEV_9DC6",
+   "PCI\\VEN_8086&DEV_9DC7",
+   "PCI\\VEN_8086&DEV_9DE8",
+   "PCI\\VEN_8086&DEV_9DE9",
+   "PCI\\VEN_8086&DEV_9DEA",
+   "PCI\\VEN_8086&DEV_9DEB",
+   "PCI\\VEN_8086&DEV_9DFB"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cannonlake-lpsystemnorthpeak.inf",
+   "Offset": 14724777,
+   "Size": 1073,
+   "Length": 2858
+  },
+  "Cat": {
+   "Name": "cannonlake-lp.cat",
+   "Offset": 14712105,
+   "Size": 8003,
+   "Length": 19032
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_9DA6"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cannonlake-lpsystemthermal.inf",
+   "Offset": 14725932,
+   "Size": 1073,
+   "Length": 2865
+  },
+  "Cat": {
+   "Name": "cannonlake-lp.cat",
+   "Offset": 14712105,
+   "Size": 8003,
+   "Length": 19032
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_9DF9"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "coffeelakesystem.inf",
+   "Offset": 14734417,
+   "Size": 1422,
+   "Length": 6849
+  },
+  "Cat": {
+   "Name": "coffeelake.cat",
+   "Offset": 14727068,
+   "Size": 7280,
+   "Length": 13049
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_3E0F",
+   "PCI\\VEN_8086&DEV_3E10",
+   "PCI\\VEN_8086&DEV_3E18",
+   "PCI\\VEN_8086&DEV_3E1F",
+   "PCI\\VEN_8086&DEV_3E20",
+   "PCI\\VEN_8086&DEV_3E30",
+   "PCI\\VEN_8086&DEV_3E31",
+   "PCI\\VEN_8086&DEV_3E32",
+   "PCI\\VEN_8086&DEV_3E33",
+   "PCI\\VEN_8086&DEV_3E34",
+   "PCI\\VEN_8086&DEV_3E35",
+   "PCI\\VEN_8086&DEV_3E81",
+   "PCI\\VEN_8086&DEV_3E85",
+   "PCI\\VEN_8086&DEV_3E89",
+   "PCI\\VEN_8086&DEV_3EC2",
+   "PCI\\VEN_8086&DEV_3EC4",
+   "PCI\\VEN_8086&DEV_3EC6",
+   "PCI\\VEN_8086&DEV_3ECA",
+   "PCI\\VEN_8086&DEV_3ECC",
+   "PCI\\VEN_8086&DEV_3ED0"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakesystem.inf",
+   "Offset": 14743159,
+   "Size": 1213,
+   "Length": 4670
+  },
+  "Cat": {
+   "Name": "cometlake.cat",
+   "Offset": 14735900,
+   "Size": 7192,
+   "Length": 12183
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_9B33",
+   "PCI\\VEN_8086&DEV_9B43",
+   "PCI\\VEN_8086&DEV_9B44",
+   "PCI\\VEN_8086&DEV_9B51",
+   "PCI\\VEN_8086&DEV_9B53",
+   "PCI\\VEN_8086&DEV_9B54",
+   "PCI\\VEN_8086&DEV_9B61",
+   "PCI\\VEN_8086&DEV_9B63",
+   "PCI\\VEN_8086&DEV_9B64",
+   "PCI\\VEN_8086&DEV_9B71"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakepch-hsystem.inf",
+   "Offset": 14752378,
+   "Size": 2191,
+   "Length": 15283
+  },
+  "Cat": {
+   "Name": "cometlakepch-h.cat",
+   "Offset": 14744443,
+   "Size": 7858,
+   "Length": 18506
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_0680",
+   "PCI\\VEN_8086&DEV_0681",
+   "PCI\\VEN_8086&DEV_0682",
+   "PCI\\VEN_8086&DEV_0683",
+   "PCI\\VEN_8086&DEV_0684",
+   "PCI\\VEN_8086&DEV_0685",
+   "PCI\\VEN_8086&DEV_0686",
+   "PCI\\VEN_8086&DEV_0687",
+   "PCI\\VEN_8086&DEV_0688",
+   "PCI\\VEN_8086&DEV_0689",
+   "PCI\\VEN_8086&DEV_068A",
+   "PCI\\VEN_8086&DEV_068B",
+   "PCI\\VEN_8086&DEV_068C",
+   "PCI\\VEN_8086&DEV_068D",
+   "PCI\\VEN_8086&DEV_068E",
+   "PCI\\VEN_8086&DEV_068F",
+   "PCI\\VEN_8086&DEV_0690",
+   "PCI\\VEN_8086&DEV_0691",
+   "PCI\\VEN_8086&DEV_0692",
+   "PCI\\VEN_8086&DEV_0693",
+   "PCI\\VEN_8086&DEV_0694",
+   "PCI\\VEN_8086&DEV_0695",
+   "PCI\\VEN_8086&DEV_0696",
+   "PCI\\VEN_8086&DEV_0697",
+   "PCI\\VEN_8086&DEV_0698",
+   "PCI\\VEN_8086&DEV_0699",
+   "PCI\\VEN_8086&DEV_069A",
+   "PCI\\VEN_8086&DEV_069B",
+   "PCI\\VEN_8086&DEV_069C",
+   "PCI\\VEN_8086&DEV_069D",
+   "PCI\\VEN_8086&DEV_069E",
+   "PCI\\VEN_8086&DEV_069F",
+   "PCI\\VEN_8086&DEV_06A0",
+   "PCI\\VEN_8086&DEV_06A1",
+   "PCI\\VEN_8086&DEV_06A3",
+   "PCI\\VEN_8086&DEV_06A4",
+   "PCI\\VEN_8086&DEV_06A6",
+   "PCI\\VEN_8086&DEV_06AC",
+   "PCI\\VEN_8086&DEV_06AD",
+   "PCI\\VEN_8086&DEV_06AE",
+   "PCI\\VEN_8086&DEV_06AF",
+   "PCI\\VEN_8086&DEV_06B0",
+   "PCI\\VEN_8086&DEV_06B1",
+   "PCI\\VEN_8086&DEV_06B2",
+   "PCI\\VEN_8086&DEV_06B3",
+   "PCI\\VEN_8086&DEV_06B4",
+   "PCI\\VEN_8086&DEV_06B5",
+   "PCI\\VEN_8086&DEV_06B6",
+   "PCI\\VEN_8086&DEV_06B7",
+   "PCI\\VEN_8086&DEV_06B8",
+   "PCI\\VEN_8086&DEV_06B9",
+   "PCI\\VEN_8086&DEV_06BA",
+   "PCI\\VEN_8086&DEV_06BB",
+   "PCI\\VEN_8086&DEV_06BC",
+   "PCI\\VEN_8086&DEV_06BD",
+   "PCI\\VEN_8086&DEV_06BE",
+   "PCI\\VEN_8086&DEV_06BF",
+   "PCI\\VEN_8086&DEV_06C0",
+   "PCI\\VEN_8086&DEV_06C1",
+   "PCI\\VEN_8086&DEV_06C2",
+   "PCI\\VEN_8086&DEV_06C3",
+   "PCI\\VEN_8086&DEV_06EF"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakepch-hsystemlpss.inf",
+   "Offset": 14754650,
+   "Size": 1253,
+   "Length": 4583
+  },
+  "Cat": {
+   "Name": "cometlakepch-h.cat",
+   "Offset": 14744443,
+   "Size": 7858,
+   "Length": 18506
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_06A8",
+   "PCI\\VEN_8086&DEV_06A9",
+   "PCI\\VEN_8086&DEV_06AA",
+   "PCI\\VEN_8086&DEV_06AB",
+   "PCI\\VEN_8086&DEV_06C7",
+   "PCI\\VEN_8086&DEV_06E8",
+   "PCI\\VEN_8086&DEV_06E9",
+   "PCI\\VEN_8086&DEV_06EA",
+   "PCI\\VEN_8086&DEV_06EB",
+   "PCI\\VEN_8086&DEV_06FB"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakepch-hsystemthermal.inf",
+   "Offset": 14755987,
+   "Size": 1074,
+   "Length": 2866
+  },
+  "Cat": {
+   "Name": "cometlakepch-h.cat",
+   "Offset": 14744443,
+   "Size": 7858,
+   "Length": 18506
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_06F9"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakepch-lpsystem.inf",
+   "Offset": 14765032,
+   "Size": 2225,
+   "Length": 16949
+  },
+  "Cat": {
+   "Name": "cometlakepch-lp.cat",
+   "Offset": 14757134,
+   "Size": 7819,
+   "Length": 18035
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_0280",
+   "PCI\\VEN_8086&DEV_0281",
+   "PCI\\VEN_8086&DEV_0282",
+   "PCI\\VEN_8086&DEV_0283",
+   "PCI\\VEN_8086&DEV_0284",
+   "PCI\\VEN_8086&DEV_0285",
+   "PCI\\VEN_8086&DEV_0286",
+   "PCI\\VEN_8086&DEV_0287",
+   "PCI\\VEN_8086&DEV_0288",
+   "PCI\\VEN_8086&DEV_0289",
+   "PCI\\VEN_8086&DEV_028A",
+   "PCI\\VEN_8086&DEV_028B",
+   "PCI\\VEN_8086&DEV_028C",
+   "PCI\\VEN_8086&DEV_028D",
+   "PCI\\VEN_8086&DEV_028E",
+   "PCI\\VEN_8086&DEV_028F",
+   "PCI\\VEN_8086&DEV_0290",
+   "PCI\\VEN_8086&DEV_0291",
+   "PCI\\VEN_8086&DEV_0292",
+   "PCI\\VEN_8086&DEV_0293",
+   "PCI\\VEN_8086&DEV_0294",
+   "PCI\\VEN_8086&DEV_0295",
+   "PCI\\VEN_8086&DEV_0296",
+   "PCI\\VEN_8086&DEV_0297",
+   "PCI\\VEN_8086&DEV_0298",
+   "PCI\\VEN_8086&DEV_0299",
+   "PCI\\VEN_8086&DEV_029A",
+   "PCI\\VEN_8086&DEV_029B",
+   "PCI\\VEN_8086&DEV_029C",
+   "PCI\\VEN_8086&DEV_029D",
+   "PCI\\VEN_8086&DEV_029E",
+   "PCI\\VEN_8086&DEV_029F",
+   "PCI\\VEN_8086&DEV_02A0",
+   "PCI\\VEN_8086&DEV_02A1",
+   "PCI\\VEN_8086&DEV_02A3",
+   "PCI\\VEN_8086&DEV_02A4",
+   "PCI\\VEN_8086&DEV_02A8",
+   "PCI\\VEN_8086&DEV_02A9",
+   "PCI\\VEN_8086&DEV_02AA",
+   "PCI\\VEN_8086&DEV_02AB",
+   "PCI\\VEN_8086&DEV_02B0",
+   "PCI\\VEN_8086&DEV_02B1",
+   "PCI\\VEN_8086&DEV_02B2",
+   "PCI\\VEN_8086&DEV_02B3",
+   "PCI\\VEN_8086&DEV_02B4",
+   "PCI\\VEN_8086&DEV_02B5",
+   "PCI\\VEN_8086&DEV_02B6",
+   "PCI\\VEN_8086&DEV_02B7",
+   "PCI\\VEN_8086&DEV_02B8",
+   "PCI\\VEN_8086&DEV_02B9",
+   "PCI\\VEN_8086&DEV_02BA",
+   "PCI\\VEN_8086&DEV_02BB",
+   "PCI\\VEN_8086&DEV_02BC",
+   "PCI\\VEN_8086&DEV_02BD",
+   "PCI\\VEN_8086&DEV_02BE",
+   "PCI\\VEN_8086&DEV_02BF",
+   "PCI\\VEN_8086&DEV_02C5",
+   "PCI\\VEN_8086&DEV_02C6",
+   "PCI\\VEN_8086&DEV_02C7",
+   "PCI\\VEN_8086&DEV_02E8",
+   "PCI\\VEN_8086&DEV_02E9",
+   "PCI\\VEN_8086&DEV_02EA",
+   "PCI\\VEN_8086&DEV_02EB",
+   "PCI\\VEN_8086&DEV_02EF",
+   "PCI\\VEN_8086&DEV_02FB"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakepch-lpsystemnorthpeak.inf",
+   "Offset": 14767345,
+   "Size": 1075,
+   "Length": 2860
+  },
+  "Cat": {
+   "Name": "cometlakepch-lp.cat",
+   "Offset": 14757134,
+   "Size": 7819,
+   "Length": 18035
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_02A6"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakepch-lpsystemthermal.inf",
+   "Offset": 14768506,
+   "Size": 1077,
+   "Length": 2866
+  },
+  "Cat": {
+   "Name": "cometlakepch-lp.cat",
+   "Offset": 14757134,
+   "Size": 7819,
+   "Length": 18035
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_02F9"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakepch-vsystem.inf",
+   "Offset": 14787906,
+   "Size": 2203,
+   "Length": 22858
+  },
+  "Cat": {
+   "Name": "cometlakepch-v.cat",
+   "Offset": 14779853,
+   "Size": 7976,
+   "Length": 18990
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A390",
+   "PCI\\VEN_8086&DEV_A391",
+   "PCI\\VEN_8086&DEV_A392",
+   "PCI\\VEN_8086&DEV_A393",
+   "PCI\\VEN_8086&DEV_A394",
+   "PCI\\VEN_8086&DEV_A395",
+   "PCI\\VEN_8086&DEV_A396",
+   "PCI\\VEN_8086&DEV_A397",
+   "PCI\\VEN_8086&DEV_A398",
+   "PCI\\VEN_8086&DEV_A399",
+   "PCI\\VEN_8086&DEV_A39A",
+   "PCI\\VEN_8086&DEV_A39B",
+   "PCI\\VEN_8086&DEV_A39C",
+   "PCI\\VEN_8086&DEV_A39D",
+   "PCI\\VEN_8086&DEV_A39E",
+   "PCI\\VEN_8086&DEV_A39F",
+   "PCI\\VEN_8086&DEV_A3A0",
+   "PCI\\VEN_8086&DEV_A3A1",
+   "PCI\\VEN_8086&DEV_A3A3",
+   "PCI\\VEN_8086&DEV_A3A4",
+   "PCI\\VEN_8086&DEV_A3C0",
+   "PCI\\VEN_8086&DEV_A3C1",
+   "PCI\\VEN_8086&DEV_A3C2",
+   "PCI\\VEN_8086&DEV_A3C3",
+   "PCI\\VEN_8086&DEV_A3C4",
+   "PCI\\VEN_8086&DEV_A3C5",
+   "PCI\\VEN_8086&DEV_A3C6",
+   "PCI\\VEN_8086&DEV_A3C7",
+   "PCI\\VEN_8086&DEV_A3C8",
+   "PCI\\VEN_8086&DEV_A3C9",
+   "PCI\\VEN_8086&DEV_A3CA",
+   "PCI\\VEN_8086&DEV_A3CB",
+   "PCI\\VEN_8086&DEV_A3CC",
+   "PCI\\VEN_8086&DEV_A3CD",
+   "PCI\\VEN_8086&DEV_A3CE",
+   "PCI\\VEN_8086&DEV_A3CF",
+   "PCI\\VEN_8086&DEV_A3D0",
+   "PCI\\VEN_8086&DEV_A3D1",
+   "PCI\\VEN_8086&DEV_A3D2",
+   "PCI\\VEN_8086&DEV_A3D3",
+   "PCI\\VEN_8086&DEV_A3D4",
+   "PCI\\VEN_8086&DEV_A3D5",
+   "PCI\\VEN_8086&DEV_A3D6",
+   "PCI\\VEN_8086&DEV_A3D7",
+   "PCI\\VEN_8086&DEV_A3D8",
+   "PCI\\VEN_8086&DEV_A3D9",
+   "PCI\\VEN_8086&DEV_A3DA",
+   "PCI\\VEN_8086&DEV_A3DB",
+   "PCI\\VEN_8086&DEV_A3DC",
+   "PCI\\VEN_8086&DEV_A3DD",
+   "PCI\\VEN_8086&DEV_A3DE",
+   "PCI\\VEN_8086&DEV_A3DF",
+   "PCI\\VEN_8086&DEV_A3E7",
+   "PCI\\VEN_8086&DEV_A3E8",
+   "PCI\\VEN_8086&DEV_A3E9",
+   "PCI\\VEN_8086&DEV_A3EA",
+   "PCI\\VEN_8086&DEV_A3EB",
+   "PCI\\VEN_8086&DEV_A3EC",
+   "PCI\\VEN_8086&DEV_A3ED",
+   "PCI\\VEN_8086&DEV_A3EE",
+   "PCI\\VEN_8086&DEV_A3F0"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakepch-vsystemlpss.inf",
+   "Offset": 14790190,
+   "Size": 1225,
+   "Length": 4407
+  },
+  "Cat": {
+   "Name": "cometlakepch-v.cat",
+   "Offset": 14779853,
+   "Size": 7976,
+   "Length": 18990
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A3A7",
+   "PCI\\VEN_8086&DEV_A3A8",
+   "PCI\\VEN_8086&DEV_A3A9",
+   "PCI\\VEN_8086&DEV_A3AA",
+   "PCI\\VEN_8086&DEV_A3E0",
+   "PCI\\VEN_8086&DEV_A3E1",
+   "PCI\\VEN_8086&DEV_A3E2",
+   "PCI\\VEN_8086&DEV_A3E3",
+   "PCI\\VEN_8086&DEV_A3E6"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakepch-vsystemnorthpeak.inf",
+   "Offset": 14791501,
+   "Size": 1114,
+   "Length": 3066
+  },
+  "Cat": {
+   "Name": "cometlakepch-v.cat",
+   "Offset": 14779853,
+   "Size": 7976,
+   "Length": 18990
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A3A6",
+   "PCI\\VEN_8086&DEV_A3B3"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "cometlakepch-vsystemthermal.inf",
+   "Offset": 14792699,
+   "Size": 1075,
+   "Length": 2866
+  },
+  "Cat": {
+   "Name": "cometlakepch-v.cat",
+   "Offset": 14779853,
+   "Size": 7976,
+   "Length": 18990
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A3B1"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "elkhartlakesystem.inf",
+   "Offset": 14801502,
+   "Size": 1491,
+   "Length": 6423
+  },
+  "Cat": {
+   "Name": "elkhartlake.cat",
+   "Offset": 14793839,
+   "Size": 7592,
+   "Length": 15092
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4B00",
+   "PCI\\VEN_8086&DEV_4B01",
+   "PCI\\VEN_8086&DEV_4B20",
+   "PCI\\VEN_8086&DEV_4B21",
+   "PCI\\VEN_8086&DEV_4B23",
+   "PCI\\VEN_8086&DEV_4B24",
+   "PCI\\VEN_8086&DEV_4B38",
+   "PCI\\VEN_8086&DEV_4B39",
+   "PCI\\VEN_8086&DEV_4B3A",
+   "PCI\\VEN_8086&DEV_4B3B",
+   "PCI\\VEN_8086&DEV_4B3C",
+   "PCI\\VEN_8086&DEV_4B3D",
+   "PCI\\VEN_8086&DEV_4B3E",
+   "PCI\\VEN_8086&DEV_4B4A",
+   "PCI\\VEN_8086&DEV_4B7F"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "elkhartlakesystemgmm.inf",
+   "Offset": 14803067,
+   "Size": 1065,
+   "Length": 2849
+  },
+  "Cat": {
+   "Name": "elkhartlake.cat",
+   "Offset": 14793839,
+   "Size": 7592,
+   "Length": 15092
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4511"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "elkhartlakesystemlpss.inf",
+   "Offset": 14804207,
+   "Size": 1346,
+   "Length": 5709
+  },
+  "Cat": {
+   "Name": "elkhartlake.cat",
+   "Offset": 14793839,
+   "Size": 7592,
+   "Length": 15092
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4B28",
+   "PCI\\VEN_8086&DEV_4B29",
+   "PCI\\VEN_8086&DEV_4B2A",
+   "PCI\\VEN_8086&DEV_4B2B",
+   "PCI\\VEN_8086&DEV_4B4B",
+   "PCI\\VEN_8086&DEV_4B4C",
+   "PCI\\VEN_8086&DEV_4B4D",
+   "PCI\\VEN_8086&DEV_4B68",
+   "PCI\\VEN_8086&DEV_4B69",
+   "PCI\\VEN_8086&DEV_4B78",
+   "PCI\\VEN_8086&DEV_4B79",
+   "PCI\\VEN_8086&DEV_4B7A",
+   "PCI\\VEN_8086&DEV_4B7B",
+   "PCI\\VEN_8086&DEV_4B8F",
+   "PCI\\VEN_8086&DEV_4B91"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "emmitsburgsystem.inf",
+   "Offset": 14813136,
+   "Size": 1559,
+   "Length": 7543
+  },
+  "Cat": {
+   "Name": "emmitsburg.cat",
+   "Offset": 14805616,
+   "Size": 7451,
+   "Length": 13913
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_1B80",
+   "PCI\\VEN_8086&DEV_1BB0",
+   "PCI\\VEN_8086&DEV_1BB1",
+   "PCI\\VEN_8086&DEV_1BB2",
+   "PCI\\VEN_8086&DEV_1BB3",
+   "PCI\\VEN_8086&DEV_1BB4",
+   "PCI\\VEN_8086&DEV_1BB5",
+   "PCI\\VEN_8086&DEV_1BB8",
+   "PCI\\VEN_8086&DEV_1BB9",
+   "PCI\\VEN_8086&DEV_1BBA",
+   "PCI\\VEN_8086&DEV_1BBB",
+   "PCI\\VEN_8086&DEV_1BBC",
+   "PCI\\VEN_8086&DEV_1BBD",
+   "PCI\\VEN_8086&DEV_1BBE",
+   "PCI\\VEN_8086&DEV_1BBF",
+   "PCI\\VEN_8086&DEV_1BC6",
+   "PCI\\VEN_8086&DEV_1BC7",
+   "PCI\\VEN_8086&DEV_1BC9",
+   "PCI\\VEN_8086&DEV_1BCA",
+   "PCI\\VEN_8086&DEV_1BCC",
+   "PCI\\VEN_8086&DEV_1BCE",
+   "PCI\\VEN_8086&DEV_1BE6",
+   "PCI\\VEN_8086&DEV_1BFF"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "emmitsburgsystemlpss.inf",
+   "Offset": 14814768,
+   "Size": 1070,
+   "Length": 2857
+  },
+  "Cat": {
+   "Name": "emmitsburg.cat",
+   "Offset": 14805616,
+   "Size": 7451,
+   "Length": 13913
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_1BAD"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "geminilakesystem.inf",
+   "Offset": 14823635,
+   "Size": 1357,
+   "Length": 5486
+  },
+  "Cat": {
+   "Name": "geminilake.cat",
+   "Offset": 14815901,
+   "Size": 7665,
+   "Length": 15189
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_3192",
+   "PCI\\VEN_8086&DEV_31D4",
+   "PCI\\VEN_8086&DEV_31D6",
+   "PCI\\VEN_8086&DEV_31D7",
+   "PCI\\VEN_8086&DEV_31D8",
+   "PCI\\VEN_8086&DEV_31D9",
+   "PCI\\VEN_8086&DEV_31DA",
+   "PCI\\VEN_8086&DEV_31DB",
+   "PCI\\VEN_8086&DEV_31E8",
+   "PCI\\VEN_8086&DEV_31F0"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "geminilakesystemgmm.inf",
+   "Offset": 14825064,
+   "Size": 1099,
+   "Length": 2906
+  },
+  "Cat": {
+   "Name": "geminilake.cat",
+   "Offset": 14815901,
+   "Size": 7665,
+   "Length": 15189
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_3190"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "geminilakesystemlpss.inf",
+   "Offset": 14826236,
+   "Size": 1368,
+   "Length": 6116
+  },
+  "Cat": {
+   "Name": "geminilake.cat",
+   "Offset": 14815901,
+   "Size": 7665,
+   "Length": 15189
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_31AC",
+   "PCI\\VEN_8086&DEV_31AE",
+   "PCI\\VEN_8086&DEV_31B0",
+   "PCI\\VEN_8086&DEV_31B2",
+   "PCI\\VEN_8086&DEV_31B4",
+   "PCI\\VEN_8086&DEV_31B6",
+   "PCI\\VEN_8086&DEV_31B8",
+   "PCI\\VEN_8086&DEV_31BA",
+   "PCI\\VEN_8086&DEV_31BC",
+   "PCI\\VEN_8086&DEV_31BE",
+   "PCI\\VEN_8086&DEV_31C0",
+   "PCI\\VEN_8086&DEV_31C2",
+   "PCI\\VEN_8086&DEV_31C4",
+   "PCI\\VEN_8086&DEV_31C6",
+   "PCI\\VEN_8086&DEV_31EE"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "geminilakesystemnorthpeak.inf",
+   "Offset": 14827682,
+   "Size": 1092,
+   "Length": 2893
+  },
+  "Cat": {
+   "Name": "geminilake.cat",
+   "Offset": 14815901,
+   "Size": 7665,
+   "Length": 15189
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_318E"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "graniterapidssystem.inf",
+   "Offset": 14836089,
+   "Size": 1200,
+   "Length": 3730
+  },
+  "Cat": {
+   "Name": "graniterapids.cat",
+   "Offset": 14828843,
+   "Size": 7171,
+   "Length": 11838
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_2714",
+   "PCI\\VEN_8086&DEV_3256",
+   "PCI\\VEN_8086&DEV_5794",
+   "PCI\\VEN_8086&DEV_5796",
+   "PCI\\VEN_8086&DEV_57C2"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "icelakesystemthermal.inf",
+   "Offset": 14844674,
+   "Size": 1078,
+   "Length": 2880
+  },
+  "Cat": {
+   "Name": "icelake.cat",
+   "Offset": 14837346,
+   "Size": 7258,
+   "Length": 12050
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_8A03"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "icelakepch-lpsystem.inf",
+   "Offset": 14854894,
+   "Size": 1951,
+   "Length": 14486
+  },
+  "Cat": {
+   "Name": "icelakepch-lp.cat",
+   "Offset": 14847023,
+   "Size": 7796,
+   "Length": 17833
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_3480",
+   "PCI\\VEN_8086&DEV_3481",
+   "PCI\\VEN_8086&DEV_3482",
+   "PCI\\VEN_8086&DEV_3483",
+   "PCI\\VEN_8086&DEV_3484",
+   "PCI\\VEN_8086&DEV_3485",
+   "PCI\\VEN_8086&DEV_3486",
+   "PCI\\VEN_8086&DEV_3487",
+   "PCI\\VEN_8086&DEV_3488",
+   "PCI\\VEN_8086&DEV_3489",
+   "PCI\\VEN_8086&DEV_348A",
+   "PCI\\VEN_8086&DEV_348B",
+   "PCI\\VEN_8086&DEV_348C",
+   "PCI\\VEN_8086&DEV_348D",
+   "PCI\\VEN_8086&DEV_348E",
+   "PCI\\VEN_8086&DEV_348F",
+   "PCI\\VEN_8086&DEV_3490",
+   "PCI\\VEN_8086&DEV_3491",
+   "PCI\\VEN_8086&DEV_3492",
+   "PCI\\VEN_8086&DEV_3493",
+   "PCI\\VEN_8086&DEV_3494",
+   "PCI\\VEN_8086&DEV_3495",
+   "PCI\\VEN_8086&DEV_3496",
+   "PCI\\VEN_8086&DEV_3497",
+   "PCI\\VEN_8086&DEV_3498",
+   "PCI\\VEN_8086&DEV_3499",
+   "PCI\\VEN_8086&DEV_349A",
+   "PCI\\VEN_8086&DEV_349B",
+   "PCI\\VEN_8086&DEV_349C",
+   "PCI\\VEN_8086&DEV_349D",
+   "PCI\\VEN_8086&DEV_349E",
+   "PCI\\VEN_8086&DEV_349F",
+   "PCI\\VEN_8086&DEV_34A0",
+   "PCI\\VEN_8086&DEV_34A1",
+   "PCI\\VEN_8086&DEV_34A3",
+   "PCI\\VEN_8086&DEV_34A4",
+   "PCI\\VEN_8086&DEV_34B0",
+   "PCI\\VEN_8086&DEV_34B1",
+   "PCI\\VEN_8086&DEV_34B2",
+   "PCI\\VEN_8086&DEV_34B3",
+   "PCI\\VEN_8086&DEV_34B4",
+   "PCI\\VEN_8086&DEV_34B5",
+   "PCI\\VEN_8086&DEV_34B6",
+   "PCI\\VEN_8086&DEV_34B7",
+   "PCI\\VEN_8086&DEV_34B8",
+   "PCI\\VEN_8086&DEV_34B9",
+   "PCI\\VEN_8086&DEV_34BA",
+   "PCI\\VEN_8086&DEV_34BB",
+   "PCI\\VEN_8086&DEV_34BC",
+   "PCI\\VEN_8086&DEV_34BD",
+   "PCI\\VEN_8086&DEV_34BE",
+   "PCI\\VEN_8086&DEV_34BF"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "icelakepch-lpsystemlpss.inf",
+   "Offset": 14856924,
+   "Size": 1283,
+   "Length": 4975
+  },
+  "Cat": {
+   "Name": "icelakepch-lp.cat",
+   "Offset": 14847023,
+   "Size": 7796,
+   "Length": 17833
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_34A8",
+   "PCI\\VEN_8086&DEV_34A9",
+   "PCI\\VEN_8086&DEV_34AA",
+   "PCI\\VEN_8086&DEV_34AB",
+   "PCI\\VEN_8086&DEV_34C5",
+   "PCI\\VEN_8086&DEV_34C6",
+   "PCI\\VEN_8086&DEV_34C7",
+   "PCI\\VEN_8086&DEV_34E8",
+   "PCI\\VEN_8086&DEV_34E9",
+   "PCI\\VEN_8086&DEV_34EA",
+   "PCI\\VEN_8086&DEV_34EB",
+   "PCI\\VEN_8086&DEV_34FB"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "icelakepch-lpsystemnorthpeak.inf",
+   "Offset": 14858291,
+   "Size": 1074,
+   "Length": 2858
+  },
+  "Cat": {
+   "Name": "icelakepch-lp.cat",
+   "Offset": 14847023,
+   "Size": 7796,
+   "Length": 17833
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_34A6"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "icelakepch-nsystem.inf",
+   "Offset": 14867138,
+   "Size": 1775,
+   "Length": 11652
+  },
+  "Cat": {
+   "Name": "icelakepch-n.cat",
+   "Offset": 14859432,
+   "Size": 7633,
+   "Length": 16630
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_3880",
+   "PCI\\VEN_8086&DEV_3881",
+   "PCI\\VEN_8086&DEV_3882",
+   "PCI\\VEN_8086&DEV_3883",
+   "PCI\\VEN_8086&DEV_3884",
+   "PCI\\VEN_8086&DEV_3885",
+   "PCI\\VEN_8086&DEV_3886",
+   "PCI\\VEN_8086&DEV_3887",
+   "PCI\\VEN_8086&DEV_3888",
+   "PCI\\VEN_8086&DEV_3889",
+   "PCI\\VEN_8086&DEV_388A",
+   "PCI\\VEN_8086&DEV_388B",
+   "PCI\\VEN_8086&DEV_388C",
+   "PCI\\VEN_8086&DEV_388D",
+   "PCI\\VEN_8086&DEV_388E",
+   "PCI\\VEN_8086&DEV_388F",
+   "PCI\\VEN_8086&DEV_3890",
+   "PCI\\VEN_8086&DEV_3891",
+   "PCI\\VEN_8086&DEV_3892",
+   "PCI\\VEN_8086&DEV_3893",
+   "PCI\\VEN_8086&DEV_3894",
+   "PCI\\VEN_8086&DEV_3895",
+   "PCI\\VEN_8086&DEV_3896",
+   "PCI\\VEN_8086&DEV_3897",
+   "PCI\\VEN_8086&DEV_3898",
+   "PCI\\VEN_8086&DEV_3899",
+   "PCI\\VEN_8086&DEV_389A",
+   "PCI\\VEN_8086&DEV_389B",
+   "PCI\\VEN_8086&DEV_389C",
+   "PCI\\VEN_8086&DEV_389D",
+   "PCI\\VEN_8086&DEV_389E",
+   "PCI\\VEN_8086&DEV_389F",
+   "PCI\\VEN_8086&DEV_38A0",
+   "PCI\\VEN_8086&DEV_38A1",
+   "PCI\\VEN_8086&DEV_38A3",
+   "PCI\\VEN_8086&DEV_38A4",
+   "PCI\\VEN_8086&DEV_38A6",
+   "PCI\\VEN_8086&DEV_38B8",
+   "PCI\\VEN_8086&DEV_38B9",
+   "PCI\\VEN_8086&DEV_38BA",
+   "PCI\\VEN_8086&DEV_38BB",
+   "PCI\\VEN_8086&DEV_38BC",
+   "PCI\\VEN_8086&DEV_38BD",
+   "PCI\\VEN_8086&DEV_38BE",
+   "PCI\\VEN_8086&DEV_38BF"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "icelakepch-nsystemlpss.inf",
+   "Offset": 14868990,
+   "Size": 1283,
+   "Length": 4974
+  },
+  "Cat": {
+   "Name": "icelakepch-n.cat",
+   "Offset": 14859432,
+   "Size": 7633,
+   "Length": 16630
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_38A8",
+   "PCI\\VEN_8086&DEV_38A9",
+   "PCI\\VEN_8086&DEV_38AA",
+   "PCI\\VEN_8086&DEV_38AB",
+   "PCI\\VEN_8086&DEV_38C5",
+   "PCI\\VEN_8086&DEV_38C6",
+   "PCI\\VEN_8086&DEV_38C7",
+   "PCI\\VEN_8086&DEV_38E8",
+   "PCI\\VEN_8086&DEV_38E9",
+   "PCI\\VEN_8086&DEV_38EA",
+   "PCI\\VEN_8086&DEV_38EB",
+   "PCI\\VEN_8086&DEV_38FB"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "jasperlake+system.inf",
+   "Offset": 14877794,
+   "Size": 1383,
+   "Length": 6229
+  },
+  "Cat": {
+   "Name": "jasperlake+.cat",
+   "Offset": 14870338,
+   "Size": 7385,
+   "Length": 13524
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4E00",
+   "PCI\\VEN_8086&DEV_4E03",
+   "PCI\\VEN_8086&DEV_4E10",
+   "PCI\\VEN_8086&DEV_4E12",
+   "PCI\\VEN_8086&DEV_4E14",
+   "PCI\\VEN_8086&DEV_4E19",
+   "PCI\\VEN_8086&DEV_4E20",
+   "PCI\\VEN_8086&DEV_4E22",
+   "PCI\\VEN_8086&DEV_4E24",
+   "PCI\\VEN_8086&DEV_4E26",
+   "PCI\\VEN_8086&DEV_4E28",
+   "PCI\\VEN_8086&DEV_4E30",
+   "PCI\\VEN_8086&DEV_4E40",
+   "PCI\\VEN_8086&DEV_4E41",
+   "PCI\\VEN_8086&DEV_4E50",
+   "PCI\\VEN_8086&DEV_4E51",
+   "PCI\\VEN_8086&DEV_4E60",
+   "PCI\\VEN_8086&DEV_4E70",
+   "PCI\\VEN_8086&DEV_4E71"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "jasperlake+systemnorthpeak.inf",
+   "Offset": 14879257,
+   "Size": 1069,
+   "Length": 2849
+  },
+  "Cat": {
+   "Name": "jasperlake+.cat",
+   "Offset": 14870338,
+   "Size": 7385,
+   "Length": 13524
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4E29"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "jasperlakepch-nsystem.inf",
+   "Offset": 14888244,
+   "Size": 1781,
+   "Length": 11656
+  },
+  "Cat": {
+   "Name": "jasperlakepch-n.cat",
+   "Offset": 14880399,
+   "Size": 7766,
+   "Length": 17253
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4D80",
+   "PCI\\VEN_8086&DEV_4D81",
+   "PCI\\VEN_8086&DEV_4D82",
+   "PCI\\VEN_8086&DEV_4D83",
+   "PCI\\VEN_8086&DEV_4D84",
+   "PCI\\VEN_8086&DEV_4D85",
+   "PCI\\VEN_8086&DEV_4D86",
+   "PCI\\VEN_8086&DEV_4D87",
+   "PCI\\VEN_8086&DEV_4D88",
+   "PCI\\VEN_8086&DEV_4D89",
+   "PCI\\VEN_8086&DEV_4D8A",
+   "PCI\\VEN_8086&DEV_4D8B",
+   "PCI\\VEN_8086&DEV_4D8C",
+   "PCI\\VEN_8086&DEV_4D8D",
+   "PCI\\VEN_8086&DEV_4D8E",
+   "PCI\\VEN_8086&DEV_4D8F",
+   "PCI\\VEN_8086&DEV_4D90",
+   "PCI\\VEN_8086&DEV_4D91",
+   "PCI\\VEN_8086&DEV_4D92",
+   "PCI\\VEN_8086&DEV_4D93",
+   "PCI\\VEN_8086&DEV_4D94",
+   "PCI\\VEN_8086&DEV_4D95",
+   "PCI\\VEN_8086&DEV_4D96",
+   "PCI\\VEN_8086&DEV_4D97",
+   "PCI\\VEN_8086&DEV_4D98",
+   "PCI\\VEN_8086&DEV_4D99",
+   "PCI\\VEN_8086&DEV_4D9A",
+   "PCI\\VEN_8086&DEV_4D9B",
+   "PCI\\VEN_8086&DEV_4D9C",
+   "PCI\\VEN_8086&DEV_4D9D",
+   "PCI\\VEN_8086&DEV_4D9E",
+   "PCI\\VEN_8086&DEV_4D9F",
+   "PCI\\VEN_8086&DEV_4DA0",
+   "PCI\\VEN_8086&DEV_4DA1",
+   "PCI\\VEN_8086&DEV_4DA3",
+   "PCI\\VEN_8086&DEV_4DA4",
+   "PCI\\VEN_8086&DEV_4DB8",
+   "PCI\\VEN_8086&DEV_4DB9",
+   "PCI\\VEN_8086&DEV_4DBA",
+   "PCI\\VEN_8086&DEV_4DBB",
+   "PCI\\VEN_8086&DEV_4DBC",
+   "PCI\\VEN_8086&DEV_4DBD",
+   "PCI\\VEN_8086&DEV_4DBE",
+   "PCI\\VEN_8086&DEV_4DBF",
+   "PCI\\VEN_8086&DEV_4DEF"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "jasperlakepch-nsystemlpss.inf",
+   "Offset": 14890108,
+   "Size": 1287,
+   "Length": 4977
+  },
+  "Cat": {
+   "Name": "jasperlakepch-n.cat",
+   "Offset": 14880399,
+   "Size": 7766,
+   "Length": 17253
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4DA8",
+   "PCI\\VEN_8086&DEV_4DA9",
+   "PCI\\VEN_8086&DEV_4DAA",
+   "PCI\\VEN_8086&DEV_4DAB",
+   "PCI\\VEN_8086&DEV_4DAF",
+   "PCI\\VEN_8086&DEV_4DC5",
+   "PCI\\VEN_8086&DEV_4DC6",
+   "PCI\\VEN_8086&DEV_4DE8",
+   "PCI\\VEN_8086&DEV_4DE9",
+   "PCI\\VEN_8086&DEV_4DEA",
+   "PCI\\VEN_8086&DEV_4DEB",
+   "PCI\\VEN_8086&DEV_4DFB"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "jasperlakepch-nsystemnorthpeak.inf",
+   "Offset": 14891483,
+   "Size": 1075,
+   "Length": 2860
+  },
+  "Cat": {
+   "Name": "jasperlakepch-n.cat",
+   "Offset": 14880399,
+   "Size": 7766,
+   "Length": 17253
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4DA6"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "kabylakesystem.inf",
+   "Offset": 14899987,
+   "Size": 1291,
+   "Length": 5247
+  },
+  "Cat": {
+   "Name": "kabylake.cat",
+   "Offset": 14892617,
+   "Size": 7305,
+   "Length": 12915
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_5900",
+   "PCI\\VEN_8086&DEV_5901",
+   "PCI\\VEN_8086&DEV_5904",
+   "PCI\\VEN_8086&DEV_5905",
+   "PCI\\VEN_8086&DEV_5909",
+   "PCI\\VEN_8086&DEV_590C",
+   "PCI\\VEN_8086&DEV_590D",
+   "PCI\\VEN_8086&DEV_590F",
+   "PCI\\VEN_8086&DEV_5910",
+   "PCI\\VEN_8086&DEV_5914",
+   "PCI\\VEN_8086&DEV_5918",
+   "PCI\\VEN_8086&DEV_591F"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "kabylakesystemgmm.inf",
+   "Offset": 14901346,
+   "Size": 1073,
+   "Length": 2865
+  },
+  "Cat": {
+   "Name": "kabylake.cat",
+   "Offset": 14892617,
+   "Size": 7305,
+   "Length": 12915
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_5911"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "kabylakepch-hsystem.inf",
+   "Offset": 14910515,
+   "Size": 2141,
+   "Length": 14974
+  },
+  "Cat": {
+   "Name": "kabylakepch-h.cat",
+   "Offset": 14902488,
+   "Size": 7952,
+   "Length": 18900
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A290",
+   "PCI\\VEN_8086&DEV_A291",
+   "PCI\\VEN_8086&DEV_A292",
+   "PCI\\VEN_8086&DEV_A293",
+   "PCI\\VEN_8086&DEV_A294",
+   "PCI\\VEN_8086&DEV_A295",
+   "PCI\\VEN_8086&DEV_A296",
+   "PCI\\VEN_8086&DEV_A297",
+   "PCI\\VEN_8086&DEV_A298",
+   "PCI\\VEN_8086&DEV_A299",
+   "PCI\\VEN_8086&DEV_A29A",
+   "PCI\\VEN_8086&DEV_A29B",
+   "PCI\\VEN_8086&DEV_A29C",
+   "PCI\\VEN_8086&DEV_A29D",
+   "PCI\\VEN_8086&DEV_A29E",
+   "PCI\\VEN_8086&DEV_A29F",
+   "PCI\\VEN_8086&DEV_A2A0",
+   "PCI\\VEN_8086&DEV_A2A1",
+   "PCI\\VEN_8086&DEV_A2A3",
+   "PCI\\VEN_8086&DEV_A2C0",
+   "PCI\\VEN_8086&DEV_A2C1",
+   "PCI\\VEN_8086&DEV_A2C2",
+   "PCI\\VEN_8086&DEV_A2C3",
+   "PCI\\VEN_8086&DEV_A2C4",
+   "PCI\\VEN_8086&DEV_A2C5",
+   "PCI\\VEN_8086&DEV_A2C6",
+   "PCI\\VEN_8086&DEV_A2C7",
+   "PCI\\VEN_8086&DEV_A2C8",
+   "PCI\\VEN_8086&DEV_A2C9",
+   "PCI\\VEN_8086&DEV_A2CA",
+   "PCI\\VEN_8086&DEV_A2CB",
+   "PCI\\VEN_8086&DEV_A2CC",
+   "PCI\\VEN_8086&DEV_A2CD",
+   "PCI\\VEN_8086&DEV_A2CE",
+   "PCI\\VEN_8086&DEV_A2CF",
+   "PCI\\VEN_8086&DEV_A2D0",
+   "PCI\\VEN_8086&DEV_A2D1",
+   "PCI\\VEN_8086&DEV_A2D2",
+   "PCI\\VEN_8086&DEV_A2D3",
+   "PCI\\VEN_8086&DEV_A2D4",
+   "PCI\\VEN_8086&DEV_A2D5",
+   "PCI\\VEN_8086&DEV_A2D6",
+   "PCI\\VEN_8086&DEV_A2D7",
+   "PCI\\VEN_8086&DEV_A2D8",
+   "PCI\\VEN_8086&DEV_A2D9",
+   "PCI\\VEN_8086&DEV_A2DA",
+   "PCI\\VEN_8086&DEV_A2DB",
+   "PCI\\VEN_8086&DEV_A2DC",
+   "PCI\\VEN_8086&DEV_A2DD",
+   "PCI\\VEN_8086&DEV_A2DE",
+   "PCI\\VEN_8086&DEV_A2DF",
+   "PCI\\VEN_8086&DEV_A2E7",
+   "PCI\\VEN_8086&DEV_A2E8",
+   "PCI\\VEN_8086&DEV_A2E9",
+   "PCI\\VEN_8086&DEV_A2EA",
+   "PCI\\VEN_8086&DEV_A2EB",
+   "PCI\\VEN_8086&DEV_A2EC",
+   "PCI\\VEN_8086&DEV_A2ED",
+   "PCI\\VEN_8086&DEV_A2EE"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "kabylakepch-hsystemlpss.inf",
+   "Offset": 14912735,
+   "Size": 1246,
+   "Length": 4594
+  },
+  "Cat": {
+   "Name": "kabylakepch-h.cat",
+   "Offset": 14902488,
+   "Size": 7952,
+   "Length": 18900
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A2A4",
+   "PCI\\VEN_8086&DEV_A2A7",
+   "PCI\\VEN_8086&DEV_A2A8",
+   "PCI\\VEN_8086&DEV_A2A9",
+   "PCI\\VEN_8086&DEV_A2AA",
+   "PCI\\VEN_8086&DEV_A2E0",
+   "PCI\\VEN_8086&DEV_A2E1",
+   "PCI\\VEN_8086&DEV_A2E2",
+   "PCI\\VEN_8086&DEV_A2E3",
+   "PCI\\VEN_8086&DEV_A2E6"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "kabylakepch-hsystemnorthpeak.inf",
+   "Offset": 14914065,
+   "Size": 1109,
+   "Length": 3064
+  },
+  "Cat": {
+   "Name": "kabylakepch-h.cat",
+   "Offset": 14902488,
+   "Size": 7952,
+   "Length": 18900
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A2A6",
+   "PCI\\VEN_8086&DEV_A2B3"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "kabylakepch-hsystemthermal.inf",
+   "Offset": 14915256,
+   "Size": 1075,
+   "Length": 2865
+  },
+  "Cat": {
+   "Name": "kabylakepch-h.cat",
+   "Offset": 14902488,
+   "Size": 7952,
+   "Length": 18900
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A2B1"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "lunarlakesystem.inf",
+   "Offset": 14923648,
+   "Size": 1241,
+   "Length": 4537
+  },
+  "Cat": {
+   "Name": "lunarlake.cat",
+   "Offset": 14916392,
+   "Size": 7189,
+   "Length": 11885
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A822",
+   "PCI\\VEN_8086&DEV_A823",
+   "PCI\\VEN_8086&DEV_A848",
+   "PCI\\VEN_8086&DEV_A862",
+   "PCI\\VEN_8086&DEV_A863",
+   "PCI\\VEN_8086&DEV_A871"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "meteorlakesystem.inf",
+   "Offset": 14932283,
+   "Size": 1181,
+   "Length": 3769
+  },
+  "Cat": {
+   "Name": "meteorlake.cat",
+   "Offset": 14924952,
+   "Size": 7262,
+   "Length": 12498
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_7E22",
+   "PCI\\VEN_8086&DEV_7E23",
+   "PCI\\VEN_8086&DEV_7E71",
+   "PCI\\VEN_8086&DEV_7E7F",
+   "PCI\\VEN_8086&DEV_AE22",
+   "PCI\\VEN_8086&DEV_AE23"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "meteorlakesystemnorthpeak.inf",
+   "Offset": 14933542,
+   "Size": 1091,
+   "Length": 3040
+  },
+  "Cat": {
+   "Name": "meteorlake.cat",
+   "Offset": 14924952,
+   "Size": 7262,
+   "Length": 12498
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_7E24",
+   "PCI\\VEN_8086&DEV_AE24"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "meteorlakepch-ssystem.inf",
+   "Offset": 14942201,
+   "Size": 1693,
+   "Length": 10791
+  },
+  "Cat": {
+   "Name": "meteorlakepch-s.cat",
+   "Offset": 14934706,
+   "Size": 7416,
+   "Length": 14734
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_7F00",
+   "PCI\\VEN_8086&DEV_7F01",
+   "PCI\\VEN_8086&DEV_7F02",
+   "PCI\\VEN_8086&DEV_7F03",
+   "PCI\\VEN_8086&DEV_7F04",
+   "PCI\\VEN_8086&DEV_7F05",
+   "PCI\\VEN_8086&DEV_7F06",
+   "PCI\\VEN_8086&DEV_7F07",
+   "PCI\\VEN_8086&DEV_7F08",
+   "PCI\\VEN_8086&DEV_7F09",
+   "PCI\\VEN_8086&DEV_7F0A",
+   "PCI\\VEN_8086&DEV_7F0B",
+   "PCI\\VEN_8086&DEV_7F0C",
+   "PCI\\VEN_8086&DEV_7F0D",
+   "PCI\\VEN_8086&DEV_7F0E",
+   "PCI\\VEN_8086&DEV_7F0F",
+   "PCI\\VEN_8086&DEV_7F10",
+   "PCI\\VEN_8086&DEV_7F11",
+   "PCI\\VEN_8086&DEV_7F12",
+   "PCI\\VEN_8086&DEV_7F13",
+   "PCI\\VEN_8086&DEV_7F14",
+   "PCI\\VEN_8086&DEV_7F15",
+   "PCI\\VEN_8086&DEV_7F16",
+   "PCI\\VEN_8086&DEV_7F17",
+   "PCI\\VEN_8086&DEV_7F18",
+   "PCI\\VEN_8086&DEV_7F19",
+   "PCI\\VEN_8086&DEV_7F1A",
+   "PCI\\VEN_8086&DEV_7F1B",
+   "PCI\\VEN_8086&DEV_7F1C",
+   "PCI\\VEN_8086&DEV_7F1D",
+   "PCI\\VEN_8086&DEV_7F1E",
+   "PCI\\VEN_8086&DEV_7F1F",
+   "PCI\\VEN_8086&DEV_7F20",
+   "PCI\\VEN_8086&DEV_7F21",
+   "PCI\\VEN_8086&DEV_7F23",
+   "PCI\\VEN_8086&DEV_7F24",
+   "PCI\\VEN_8086&DEV_7F2F",
+   "PCI\\VEN_8086&DEV_7F58",
+   "PCI\\VEN_8086&DEV_7F59",
+   "PCI\\VEN_8086&DEV_7F69"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "pantherlakesystem.inf",
+   "Offset": 14951874,
+   "Size": 2469,
+   "Length": 28429
+  },
+  "Cat": {
+   "Name": "pantherlake.cat",
+   "Offset": 14943959,
+   "Size": 7844,
+   "Length": 18605
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_E300",
+   "PCI\\VEN_8086&DEV_E301",
+   "PCI\\VEN_8086&DEV_E302",
+   "PCI\\VEN_8086&DEV_E303",
+   "PCI\\VEN_8086&DEV_E304",
+   "PCI\\VEN_8086&DEV_E305",
+   "PCI\\VEN_8086&DEV_E306",
+   "PCI\\VEN_8086&DEV_E307",
+   "PCI\\VEN_8086&DEV_E308",
+   "PCI\\VEN_8086&DEV_E309",
+   "PCI\\VEN_8086&DEV_E30A",
+   "PCI\\VEN_8086&DEV_E30B",
+   "PCI\\VEN_8086&DEV_E30C",
+   "PCI\\VEN_8086&DEV_E30D",
+   "PCI\\VEN_8086&DEV_E30E",
+   "PCI\\VEN_8086&DEV_E30F",
+   "PCI\\VEN_8086&DEV_E310",
+   "PCI\\VEN_8086&DEV_E311",
+   "PCI\\VEN_8086&DEV_E312",
+   "PCI\\VEN_8086&DEV_E313",
+   "PCI\\VEN_8086&DEV_E314",
+   "PCI\\VEN_8086&DEV_E315",
+   "PCI\\VEN_8086&DEV_E316",
+   "PCI\\VEN_8086&DEV_E317",
+   "PCI\\VEN_8086&DEV_E318",
+   "PCI\\VEN_8086&DEV_E319",
+   "PCI\\VEN_8086&DEV_E31A",
+   "PCI\\VEN_8086&DEV_E31B",
+   "PCI\\VEN_8086&DEV_E31C",
+   "PCI\\VEN_8086&DEV_E31D",
+   "PCI\\VEN_8086&DEV_E31E",
+   "PCI\\VEN_8086&DEV_E31F",
+   "PCI\\VEN_8086&DEV_E322",
+   "PCI\\VEN_8086&DEV_E323",
+   "PCI\\VEN_8086&DEV_E348",
+   "PCI\\VEN_8086&DEV_E362",
+   "PCI\\VEN_8086&DEV_E363",
+   "PCI\\VEN_8086&DEV_E371",
+   "PCI\\VEN_8086&DEV_E37F",
+   "PCI\\VEN_8086&DEV_E400",
+   "PCI\\VEN_8086&DEV_E401",
+   "PCI\\VEN_8086&DEV_E402",
+   "PCI\\VEN_8086&DEV_E403",
+   "PCI\\VEN_8086&DEV_E404",
+   "PCI\\VEN_8086&DEV_E405",
+   "PCI\\VEN_8086&DEV_E406",
+   "PCI\\VEN_8086&DEV_E407",
+   "PCI\\VEN_8086&DEV_E408",
+   "PCI\\VEN_8086&DEV_E409",
+   "PCI\\VEN_8086&DEV_E40A",
+   "PCI\\VEN_8086&DEV_E40B",
+   "PCI\\VEN_8086&DEV_E40C",
+   "PCI\\VEN_8086&DEV_E40D",
+   "PCI\\VEN_8086&DEV_E40E",
+   "PCI\\VEN_8086&DEV_E40F",
+   "PCI\\VEN_8086&DEV_E410",
+   "PCI\\VEN_8086&DEV_E411",
+   "PCI\\VEN_8086&DEV_E412",
+   "PCI\\VEN_8086&DEV_E413",
+   "PCI\\VEN_8086&DEV_E414",
+   "PCI\\VEN_8086&DEV_E415",
+   "PCI\\VEN_8086&DEV_E416",
+   "PCI\\VEN_8086&DEV_E417",
+   "PCI\\VEN_8086&DEV_E418",
+   "PCI\\VEN_8086&DEV_E419",
+   "PCI\\VEN_8086&DEV_E41A",
+   "PCI\\VEN_8086&DEV_E41B",
+   "PCI\\VEN_8086&DEV_E41C",
+   "PCI\\VEN_8086&DEV_E41D",
+   "PCI\\VEN_8086&DEV_E41E",
+   "PCI\\VEN_8086&DEV_E41F",
+   "PCI\\VEN_8086&DEV_E422",
+   "PCI\\VEN_8086&DEV_E423",
+   "PCI\\VEN_8086&DEV_E448",
+   "PCI\\VEN_8086&DEV_E44A",
+   "PCI\\VEN_8086&DEV_E462",
+   "PCI\\VEN_8086&DEV_E463",
+   "PCI\\VEN_8086&DEV_E471"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "pantherlakesystemnorthpeak.inf",
+   "Offset": 14954423,
+   "Size": 1069,
+   "Length": 2857
+  },
+  "Cat": {
+   "Name": "pantherlake.cat",
+   "Offset": 14943959,
+   "Size": 7844,
+   "Length": 18605
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_E324"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "raptorlakesystem.inf",
+   "Offset": 14962759,
+   "Size": 1123,
+   "Length": 3312
+  },
+  "Cat": {
+   "Name": "raptorlake.cat",
+   "Offset": 14955555,
+   "Size": 7135,
+   "Length": 11610
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A70D",
+   "PCI\\VEN_8086&DEV_A72D",
+   "PCI\\VEN_8086&DEV_A74D"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "raptorlakepch-ssystem.inf",
+   "Offset": 14971621,
+   "Size": 2156,
+   "Length": 16548
+  },
+  "Cat": {
+   "Name": "raptorlakepch-s.cat",
+   "Offset": 14963955,
+   "Size": 7587,
+   "Length": 16980
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_7A00",
+   "PCI\\VEN_8086&DEV_7A01",
+   "PCI\\VEN_8086&DEV_7A02",
+   "PCI\\VEN_8086&DEV_7A03",
+   "PCI\\VEN_8086&DEV_7A04",
+   "PCI\\VEN_8086&DEV_7A05",
+   "PCI\\VEN_8086&DEV_7A06",
+   "PCI\\VEN_8086&DEV_7A07",
+   "PCI\\VEN_8086&DEV_7A08",
+   "PCI\\VEN_8086&DEV_7A09",
+   "PCI\\VEN_8086&DEV_7A0A",
+   "PCI\\VEN_8086&DEV_7A0B",
+   "PCI\\VEN_8086&DEV_7A0C",
+   "PCI\\VEN_8086&DEV_7A0D",
+   "PCI\\VEN_8086&DEV_7A0E",
+   "PCI\\VEN_8086&DEV_7A0F",
+   "PCI\\VEN_8086&DEV_7A10",
+   "PCI\\VEN_8086&DEV_7A11",
+   "PCI\\VEN_8086&DEV_7A12",
+   "PCI\\VEN_8086&DEV_7A13",
+   "PCI\\VEN_8086&DEV_7A14",
+   "PCI\\VEN_8086&DEV_7A15",
+   "PCI\\VEN_8086&DEV_7A16",
+   "PCI\\VEN_8086&DEV_7A17",
+   "PCI\\VEN_8086&DEV_7A18",
+   "PCI\\VEN_8086&DEV_7A19",
+   "PCI\\VEN_8086&DEV_7A1A",
+   "PCI\\VEN_8086&DEV_7A1B",
+   "PCI\\VEN_8086&DEV_7A1C",
+   "PCI\\VEN_8086&DEV_7A1D",
+   "PCI\\VEN_8086&DEV_7A1E",
+   "PCI\\VEN_8086&DEV_7A1F",
+   "PCI\\VEN_8086&DEV_7A20",
+   "PCI\\VEN_8086&DEV_7A21",
+   "PCI\\VEN_8086&DEV_7A23",
+   "PCI\\VEN_8086&DEV_7A24",
+   "PCI\\VEN_8086&DEV_7A26",
+   "PCI\\VEN_8086&DEV_7A27",
+   "PCI\\VEN_8086&DEV_7A2F",
+   "PCI\\VEN_8086&DEV_7A30",
+   "PCI\\VEN_8086&DEV_7A31",
+   "PCI\\VEN_8086&DEV_7A32",
+   "PCI\\VEN_8086&DEV_7A33",
+   "PCI\\VEN_8086&DEV_7A34",
+   "PCI\\VEN_8086&DEV_7A35",
+   "PCI\\VEN_8086&DEV_7A36",
+   "PCI\\VEN_8086&DEV_7A37",
+   "PCI\\VEN_8086&DEV_7A38",
+   "PCI\\VEN_8086&DEV_7A39",
+   "PCI\\VEN_8086&DEV_7A3A",
+   "PCI\\VEN_8086&DEV_7A3B",
+   "PCI\\VEN_8086&DEV_7A3C",
+   "PCI\\VEN_8086&DEV_7A3D",
+   "PCI\\VEN_8086&DEV_7A3E",
+   "PCI\\VEN_8086&DEV_7A3F",
+   "PCI\\VEN_8086&DEV_7A40",
+   "PCI\\VEN_8086&DEV_7A41",
+   "PCI\\VEN_8086&DEV_7A42",
+   "PCI\\VEN_8086&DEV_7A43",
+   "PCI\\VEN_8086&DEV_7A44",
+   "PCI\\VEN_8086&DEV_7A45",
+   "PCI\\VEN_8086&DEV_7A46",
+   "PCI\\VEN_8086&DEV_7A47",
+   "PCI\\VEN_8086&DEV_7A48",
+   "PCI\\VEN_8086&DEV_7A49",
+   "PCI\\VEN_8086&DEV_7A4A",
+   "PCI\\VEN_8086&DEV_7A4B"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "rocketlakesystem.inf",
+   "Offset": 14981117,
+   "Size": 1299,
+   "Length": 5128
+  },
+  "Cat": {
+   "Name": "rocketlake.cat",
+   "Offset": 14973840,
+   "Size": 7208,
+   "Length": 12352
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4C01",
+   "PCI\\VEN_8086&DEV_4C03",
+   "PCI\\VEN_8086&DEV_4C05",
+   "PCI\\VEN_8086&DEV_4C07",
+   "PCI\\VEN_8086&DEV_4C09",
+   "PCI\\VEN_8086&DEV_4C11",
+   "PCI\\VEN_8086&DEV_4C19",
+   "PCI\\VEN_8086&DEV_4C23",
+   "PCI\\VEN_8086&DEV_4C33",
+   "PCI\\VEN_8086&DEV_4C43",
+   "PCI\\VEN_8086&DEV_4C53",
+   "PCI\\VEN_8086&DEV_4C63"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "sapphirerapidssystem.inf",
+   "Offset": 14989903,
+   "Size": 1631,
+   "Length": 10845
+  },
+  "Cat": {
+   "Name": "sapphirerapids.cat",
+   "Offset": 14982487,
+   "Size": 7339,
+   "Length": 13554
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_0998",
+   "PCI\\VEN_8086&DEV_0B23",
+   "PCI\\VEN_8086&DEV_0B25",
+   "PCI\\VEN_8086&DEV_0CFE",
+   "PCI\\VEN_8086&DEV_2710",
+   "PCI\\VEN_8086&DEV_3240",
+   "PCI\\VEN_8086&DEV_3241",
+   "PCI\\VEN_8086&DEV_3242",
+   "PCI\\VEN_8086&DEV_3245",
+   "PCI\\VEN_8086&DEV_3246",
+   "PCI\\VEN_8086&DEV_3247",
+   "PCI\\VEN_8086&DEV_324A",
+   "PCI\\VEN_8086&DEV_324C",
+   "PCI\\VEN_8086&DEV_324D",
+   "PCI\\VEN_8086&DEV_3250",
+   "PCI\\VEN_8086&DEV_3251",
+   "PCI\\VEN_8086&DEV_3252",
+   "PCI\\VEN_8086&DEV_3255",
+   "PCI\\VEN_8086&DEV_3258",
+   "PCI\\VEN_8086&DEV_3259",
+   "PCI\\VEN_8086&DEV_325A",
+   "PCI\\VEN_8086&DEV_325B",
+   "PCI\\VEN_8086&DEV_325C",
+   "PCI\\VEN_8086&DEV_325D",
+   "PCI\\VEN_8086&DEV_325E",
+   "PCI\\VEN_8086&DEV_325F"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "server_commonsystem.inf",
+   "Offset": 14999072,
+   "Size": 1470,
+   "Length": 6908
+  },
+  "Cat": {
+   "Name": "server_common.cat",
+   "Offset": 14991603,
+   "Size": 7394,
+   "Length": 13301
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_0000",
+   "PCI\\VEN_8086&DEV_09A2",
+   "PCI\\VEN_8086&DEV_09A3",
+   "PCI\\VEN_8086&DEV_09A4",
+   "PCI\\VEN_8086&DEV_09A5",
+   "PCI\\VEN_8086&DEV_09A6",
+   "PCI\\VEN_8086&DEV_09A7",
+   "PCI\\VEN_8086&DEV_2880",
+   "PCI\\VEN_8086&DEV_344F",
+   "PCI\\VEN_8086&DEV_3457",
+   "PCI\\VEN_8086&DEV_347A",
+   "PCI\\VEN_8086&DEV_347B",
+   "PCI\\VEN_8086&DEV_347C",
+   "PCI\\VEN_8086&DEV_347D",
+   "PCI\\VEN_8086&DEV_347E"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "server_commonsystemnorthpeak.inf",
+   "Offset": 15000626,
+   "Size": 1078,
+   "Length": 2868
+  },
+  "Cat": {
+   "Name": "server_common.cat",
+   "Offset": 14991603,
+   "Size": 7394,
+   "Length": 13301
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_3456"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "skylakesystem.inf",
+   "Offset": 15009193,
+   "Size": 1215,
+   "Length": 4245
+  },
+  "Cat": {
+   "Name": "skylake.cat",
+   "Offset": 15001761,
+   "Size": 7369,
+   "Length": 13026
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_1900",
+   "PCI\\VEN_8086&DEV_1901",
+   "PCI\\VEN_8086&DEV_1905",
+   "PCI\\VEN_8086&DEV_1909",
+   "PCI\\VEN_8086&DEV_190F",
+   "PCI\\VEN_8086&DEV_1910",
+   "PCI\\VEN_8086&DEV_191F"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "skylakesystemgmm.inf",
+   "Offset": 15010474,
+   "Size": 1072,
+   "Length": 2863
+  },
+  "Cat": {
+   "Name": "skylake.cat",
+   "Offset": 15001761,
+   "Size": 7369,
+   "Length": 13026
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_1911"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "skylakesystemthermal.inf",
+   "Offset": 15011616,
+   "Size": 1077,
+   "Length": 2879
+  },
+  "Cat": {
+   "Name": "skylake.cat",
+   "Offset": 15001761,
+   "Size": 7369,
+   "Length": 13026
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_1903"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "sunrisepoint-hsystem.inf",
+   "Offset": 15020606,
+   "Size": 2096,
+   "Length": 14982
+  },
+  "Cat": {
+   "Name": "sunrisepoint-h.cat",
+   "Offset": 15012764,
+   "Size": 7765,
+   "Length": 17047
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A110",
+   "PCI\\VEN_8086&DEV_A111",
+   "PCI\\VEN_8086&DEV_A112",
+   "PCI\\VEN_8086&DEV_A113",
+   "PCI\\VEN_8086&DEV_A114",
+   "PCI\\VEN_8086&DEV_A115",
+   "PCI\\VEN_8086&DEV_A116",
+   "PCI\\VEN_8086&DEV_A117",
+   "PCI\\VEN_8086&DEV_A118",
+   "PCI\\VEN_8086&DEV_A119",
+   "PCI\\VEN_8086&DEV_A11A",
+   "PCI\\VEN_8086&DEV_A11B",
+   "PCI\\VEN_8086&DEV_A11C",
+   "PCI\\VEN_8086&DEV_A11D",
+   "PCI\\VEN_8086&DEV_A11E",
+   "PCI\\VEN_8086&DEV_A11F",
+   "PCI\\VEN_8086&DEV_A120",
+   "PCI\\VEN_8086&DEV_A121",
+   "PCI\\VEN_8086&DEV_A123",
+   "PCI\\VEN_8086&DEV_A124",
+   "PCI\\VEN_8086&DEV_A126",
+   "PCI\\VEN_8086&DEV_A130",
+   "PCI\\VEN_8086&DEV_A140",
+   "PCI\\VEN_8086&DEV_A141",
+   "PCI\\VEN_8086&DEV_A142",
+   "PCI\\VEN_8086&DEV_A143",
+   "PCI\\VEN_8086&DEV_A144",
+   "PCI\\VEN_8086&DEV_A145",
+   "PCI\\VEN_8086&DEV_A146",
+   "PCI\\VEN_8086&DEV_A147",
+   "PCI\\VEN_8086&DEV_A148",
+   "PCI\\VEN_8086&DEV_A149",
+   "PCI\\VEN_8086&DEV_A14A",
+   "PCI\\VEN_8086&DEV_A14B",
+   "PCI\\VEN_8086&DEV_A14C",
+   "PCI\\VEN_8086&DEV_A14D",
+   "PCI\\VEN_8086&DEV_A14E",
+   "PCI\\VEN_8086&DEV_A14F",
+   "PCI\\VEN_8086&DEV_A150",
+   "PCI\\VEN_8086&DEV_A151",
+   "PCI\\VEN_8086&DEV_A152",
+   "PCI\\VEN_8086&DEV_A153",
+   "PCI\\VEN_8086&DEV_A154",
+   "PCI\\VEN_8086&DEV_A155",
+   "PCI\\VEN_8086&DEV_A156",
+   "PCI\\VEN_8086&DEV_A157",
+   "PCI\\VEN_8086&DEV_A158",
+   "PCI\\VEN_8086&DEV_A159",
+   "PCI\\VEN_8086&DEV_A15A",
+   "PCI\\VEN_8086&DEV_A15B",
+   "PCI\\VEN_8086&DEV_A15C",
+   "PCI\\VEN_8086&DEV_A15D",
+   "PCI\\VEN_8086&DEV_A15E",
+   "PCI\\VEN_8086&DEV_A15F",
+   "PCI\\VEN_8086&DEV_A167",
+   "PCI\\VEN_8086&DEV_A168",
+   "PCI\\VEN_8086&DEV_A169",
+   "PCI\\VEN_8086&DEV_A16A"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "sunrisepoint-hsystemlpss.inf",
+   "Offset": 15022783,
+   "Size": 1287,
+   "Length": 5117
+  },
+  "Cat": {
+   "Name": "sunrisepoint-h.cat",
+   "Offset": 15012764,
+   "Size": 7765,
+   "Length": 17047
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A127",
+   "PCI\\VEN_8086&DEV_A128",
+   "PCI\\VEN_8086&DEV_A129",
+   "PCI\\VEN_8086&DEV_A12A",
+   "PCI\\VEN_8086&DEV_A160",
+   "PCI\\VEN_8086&DEV_A161",
+   "PCI\\VEN_8086&DEV_A162",
+   "PCI\\VEN_8086&DEV_A163",
+   "PCI\\VEN_8086&DEV_A166"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "sunrisepoint-hsystemthermal.inf",
+   "Offset": 15024154,
+   "Size": 1095,
+   "Length": 2903
+  },
+  "Cat": {
+   "Name": "sunrisepoint-h.cat",
+   "Offset": 15012764,
+   "Size": 7765,
+   "Length": 17047
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A131"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "sunrisepoint-lpsystem.inf",
+   "Offset": 15034478,
+   "Size": 1822,
+   "Length": 11896
+  },
+  "Cat": {
+   "Name": "sunrisepoint-lp.cat",
+   "Offset": 15025322,
+   "Size": 7862,
+   "Length": 17017
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_9D10",
+   "PCI\\VEN_8086&DEV_9D11",
+   "PCI\\VEN_8086&DEV_9D12",
+   "PCI\\VEN_8086&DEV_9D13",
+   "PCI\\VEN_8086&DEV_9D14",
+   "PCI\\VEN_8086&DEV_9D15",
+   "PCI\\VEN_8086&DEV_9D16",
+   "PCI\\VEN_8086&DEV_9D17",
+   "PCI\\VEN_8086&DEV_9D18",
+   "PCI\\VEN_8086&DEV_9D19",
+   "PCI\\VEN_8086&DEV_9D1A",
+   "PCI\\VEN_8086&DEV_9D1B",
+   "PCI\\VEN_8086&DEV_9D21",
+   "PCI\\VEN_8086&DEV_9D23",
+   "PCI\\VEN_8086&DEV_9D24",
+   "PCI\\VEN_8086&DEV_9D30",
+   "PCI\\VEN_8086&DEV_9D40",
+   "PCI\\VEN_8086&DEV_9D41",
+   "PCI\\VEN_8086&DEV_9D42",
+   "PCI\\VEN_8086&DEV_9D43",
+   "PCI\\VEN_8086&DEV_9D44",
+   "PCI\\VEN_8086&DEV_9D45",
+   "PCI\\VEN_8086&DEV_9D46",
+   "PCI\\VEN_8086&DEV_9D47",
+   "PCI\\VEN_8086&DEV_9D48",
+   "PCI\\VEN_8086&DEV_9D49",
+   "PCI\\VEN_8086&DEV_9D4A",
+   "PCI\\VEN_8086&DEV_9D4B",
+   "PCI\\VEN_8086&DEV_9D4C",
+   "PCI\\VEN_8086&DEV_9D4D",
+   "PCI\\VEN_8086&DEV_9D4E",
+   "PCI\\VEN_8086&DEV_9D4F",
+   "PCI\\VEN_8086&DEV_9D50",
+   "PCI\\VEN_8086&DEV_9D51",
+   "PCI\\VEN_8086&DEV_9D52",
+   "PCI\\VEN_8086&DEV_9D53",
+   "PCI\\VEN_8086&DEV_9D54",
+   "PCI\\VEN_8086&DEV_9D55",
+   "PCI\\VEN_8086&DEV_9D56",
+   "PCI\\VEN_8086&DEV_9D57",
+   "PCI\\VEN_8086&DEV_9D58",
+   "PCI\\VEN_8086&DEV_9D59",
+   "PCI\\VEN_8086&DEV_9D5A",
+   "PCI\\VEN_8086&DEV_9D5B",
+   "PCI\\VEN_8086&DEV_9D5C",
+   "PCI\\VEN_8086&DEV_9D5D",
+   "PCI\\VEN_8086&DEV_9D5E",
+   "PCI\\VEN_8086&DEV_9D5F"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "sunrisepoint-lpsystemlpss.inf",
+   "Offset": 15036383,
+   "Size": 1343,
+   "Length": 5868
+  },
+  "Cat": {
+   "Name": "sunrisepoint-lp.cat",
+   "Offset": 15025322,
+   "Size": 7862,
+   "Length": 17017
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_9D27",
+   "PCI\\VEN_8086&DEV_9D28",
+   "PCI\\VEN_8086&DEV_9D29",
+   "PCI\\VEN_8086&DEV_9D2A",
+   "PCI\\VEN_8086&DEV_9D60",
+   "PCI\\VEN_8086&DEV_9D61",
+   "PCI\\VEN_8086&DEV_9D62",
+   "PCI\\VEN_8086&DEV_9D63",
+   "PCI\\VEN_8086&DEV_9D64",
+   "PCI\\VEN_8086&DEV_9D65",
+   "PCI\\VEN_8086&DEV_9D66"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "sunrisepoint-lpsystemnorthpeak.inf",
+   "Offset": 15037814,
+   "Size": 1087,
+   "Length": 2886
+  },
+  "Cat": {
+   "Name": "sunrisepoint-lp.cat",
+   "Offset": 15025322,
+   "Size": 7862,
+   "Length": 17017
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_9D26"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "sunrisepoint-lpsystemthermal.inf",
+   "Offset": 15038987,
+   "Size": 1092,
+   "Length": 2894
+  },
+  "Cat": {
+   "Name": "sunrisepoint-lp.cat",
+   "Offset": 15025322,
+   "Size": 7862,
+   "Length": 17017
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_9D31"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "tigerlakesystem.inf",
+   "Offset": 15047563,
+   "Size": 1572,
+   "Length": 8020
+  },
+  "Cat": {
+   "Name": "tigerlake.cat",
+   "Offset": 15040140,
+   "Size": 7356,
+   "Length": 13672
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_9A01",
+   "PCI\\VEN_8086&DEV_9A02",
+   "PCI\\VEN_8086&DEV_9A03",
+   "PCI\\VEN_8086&DEV_9A04",
+   "PCI\\VEN_8086&DEV_9A05",
+   "PCI\\VEN_8086&DEV_9A07",
+   "PCI\\VEN_8086&DEV_9A09",
+   "PCI\\VEN_8086&DEV_9A0D",
+   "PCI\\VEN_8086&DEV_9A0F",
+   "PCI\\VEN_8086&DEV_9A11",
+   "PCI\\VEN_8086&DEV_9A12",
+   "PCI\\VEN_8086&DEV_9A14",
+   "PCI\\VEN_8086&DEV_9A23",
+   "PCI\\VEN_8086&DEV_9A25",
+   "PCI\\VEN_8086&DEV_9A27",
+   "PCI\\VEN_8086&DEV_9A29",
+   "PCI\\VEN_8086&DEV_9A2B",
+   "PCI\\VEN_8086&DEV_9A2D",
+   "PCI\\VEN_8086&DEV_9A2F",
+   "PCI\\VEN_8086&DEV_9A31",
+   "PCI\\VEN_8086&DEV_9A33",
+   "PCI\\VEN_8086&DEV_9A35",
+   "PCI\\VEN_8086&DEV_9A37",
+   "PCI\\VEN_8086&DEV_9A3B",
+   "PCI\\VEN_8086&DEV_9A3D",
+   "PCI\\VEN_8086&DEV_9A3F"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "tigerlakepch-hsystem.inf",
+   "Offset": 15057351,
+   "Size": 2188,
+   "Length": 15424
+  },
+  "Cat": {
+   "Name": "tigerlakepch-h.cat",
+   "Offset": 15049206,
+   "Size": 8068,
+   "Length": 19403
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4380",
+   "PCI\\VEN_8086&DEV_4381",
+   "PCI\\VEN_8086&DEV_4382",
+   "PCI\\VEN_8086&DEV_4383",
+   "PCI\\VEN_8086&DEV_4384",
+   "PCI\\VEN_8086&DEV_4385",
+   "PCI\\VEN_8086&DEV_4386",
+   "PCI\\VEN_8086&DEV_4387",
+   "PCI\\VEN_8086&DEV_4388",
+   "PCI\\VEN_8086&DEV_4389",
+   "PCI\\VEN_8086&DEV_438A",
+   "PCI\\VEN_8086&DEV_438B",
+   "PCI\\VEN_8086&DEV_438C",
+   "PCI\\VEN_8086&DEV_438D",
+   "PCI\\VEN_8086&DEV_438E",
+   "PCI\\VEN_8086&DEV_438F",
+   "PCI\\VEN_8086&DEV_4390",
+   "PCI\\VEN_8086&DEV_4391",
+   "PCI\\VEN_8086&DEV_4392",
+   "PCI\\VEN_8086&DEV_4393",
+   "PCI\\VEN_8086&DEV_4394",
+   "PCI\\VEN_8086&DEV_4395",
+   "PCI\\VEN_8086&DEV_4396",
+   "PCI\\VEN_8086&DEV_4397",
+   "PCI\\VEN_8086&DEV_4398",
+   "PCI\\VEN_8086&DEV_4399",
+   "PCI\\VEN_8086&DEV_439A",
+   "PCI\\VEN_8086&DEV_439B",
+   "PCI\\VEN_8086&DEV_439C",
+   "PCI\\VEN_8086&DEV_439D",
+   "PCI\\VEN_8086&DEV_439E",
+   "PCI\\VEN_8086&DEV_439F",
+   "PCI\\VEN_8086&DEV_43A0",
+   "PCI\\VEN_8086&DEV_43A1",
+   "PCI\\VEN_8086&DEV_43A2",
+   "PCI\\VEN_8086&DEV_43A3",
+   "PCI\\VEN_8086&DEV_43A4",
+   "PCI\\VEN_8086&DEV_43AF",
+   "PCI\\VEN_8086&DEV_43B0",
+   "PCI\\VEN_8086&DEV_43B1",
+   "PCI\\VEN_8086&DEV_43B2",
+   "PCI\\VEN_8086&DEV_43B3",
+   "PCI\\VEN_8086&DEV_43B4",
+   "PCI\\VEN_8086&DEV_43B5",
+   "PCI\\VEN_8086&DEV_43B6",
+   "PCI\\VEN_8086&DEV_43B7",
+   "PCI\\VEN_8086&DEV_43B8",
+   "PCI\\VEN_8086&DEV_43B9",
+   "PCI\\VEN_8086&DEV_43BA",
+   "PCI\\VEN_8086&DEV_43BB",
+   "PCI\\VEN_8086&DEV_43BC",
+   "PCI\\VEN_8086&DEV_43BD",
+   "PCI\\VEN_8086&DEV_43BE",
+   "PCI\\VEN_8086&DEV_43BF",
+   "PCI\\VEN_8086&DEV_43C0",
+   "PCI\\VEN_8086&DEV_43C1",
+   "PCI\\VEN_8086&DEV_43C2",
+   "PCI\\VEN_8086&DEV_43C3",
+   "PCI\\VEN_8086&DEV_43C4",
+   "PCI\\VEN_8086&DEV_43C5",
+   "PCI\\VEN_8086&DEV_43C6",
+   "PCI\\VEN_8086&DEV_43C7",
+   "PCI\\VEN_8086&DEV_43EF"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "tigerlakepch-hsystemish.inf",
+   "Offset": 15059619,
+   "Size": 1079,
+   "Length": 2871
+  },
+  "Cat": {
+   "Name": "tigerlakepch-h.cat",
+   "Offset": 15049206,
+   "Size": 8068,
+   "Length": 19403
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_43FC"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "tigerlakepch-hsystemlpss.inf",
+   "Offset": 15060779,
+   "Size": 1176,
+   "Length": 3795
+  },
+  "Cat": {
+   "Name": "tigerlakepch-h.cat",
+   "Offset": 15049206,
+   "Size": 8068,
+   "Length": 19403
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_43DB",
+   "PCI\\VEN_8086&DEV_43DC",
+   "PCI\\VEN_8086&DEV_43DD",
+   "PCI\\VEN_8086&DEV_43E6",
+   "PCI\\VEN_8086&DEV_43E7",
+   "PCI\\VEN_8086&DEV_43FE"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "tigerlakepch-hsystemnorthpeak.inf",
+   "Offset": 15062041,
+   "Size": 1075,
+   "Length": 2860
+  },
+  "Cat": {
+   "Name": "tigerlakepch-h.cat",
+   "Offset": 15049206,
+   "Size": 8068,
+   "Length": 19403
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_43A6"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "tigerlakepch-hsystemthermal.inf",
+   "Offset": 15063200,
+   "Size": 1076,
+   "Length": 2867
+  },
+  "Cat": {
+   "Name": "tigerlakepch-h.cat",
+   "Offset": 15049206,
+   "Size": 8068,
+   "Length": 19403
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_43F9"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "tigerlakepch-lpsystem.inf",
+   "Offset": 15082784,
+   "Size": 2008,
+   "Length": 14186
+  },
+  "Cat": {
+   "Name": "tigerlakepch-lp.cat",
+   "Offset": 15074912,
+   "Size": 7793,
+   "Length": 17841
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A080",
+   "PCI\\VEN_8086&DEV_A081",
+   "PCI\\VEN_8086&DEV_A082",
+   "PCI\\VEN_8086&DEV_A083",
+   "PCI\\VEN_8086&DEV_A084",
+   "PCI\\VEN_8086&DEV_A085",
+   "PCI\\VEN_8086&DEV_A086",
+   "PCI\\VEN_8086&DEV_A087",
+   "PCI\\VEN_8086&DEV_A088",
+   "PCI\\VEN_8086&DEV_A089",
+   "PCI\\VEN_8086&DEV_A08A",
+   "PCI\\VEN_8086&DEV_A08B",
+   "PCI\\VEN_8086&DEV_A08C",
+   "PCI\\VEN_8086&DEV_A08D",
+   "PCI\\VEN_8086&DEV_A08E",
+   "PCI\\VEN_8086&DEV_A08F",
+   "PCI\\VEN_8086&DEV_A090",
+   "PCI\\VEN_8086&DEV_A091",
+   "PCI\\VEN_8086&DEV_A092",
+   "PCI\\VEN_8086&DEV_A093",
+   "PCI\\VEN_8086&DEV_A094",
+   "PCI\\VEN_8086&DEV_A095",
+   "PCI\\VEN_8086&DEV_A096",
+   "PCI\\VEN_8086&DEV_A097",
+   "PCI\\VEN_8086&DEV_A098",
+   "PCI\\VEN_8086&DEV_A099",
+   "PCI\\VEN_8086&DEV_A09A",
+   "PCI\\VEN_8086&DEV_A09B",
+   "PCI\\VEN_8086&DEV_A09C",
+   "PCI\\VEN_8086&DEV_A09D",
+   "PCI\\VEN_8086&DEV_A09E",
+   "PCI\\VEN_8086&DEV_A09F",
+   "PCI\\VEN_8086&DEV_A0A0",
+   "PCI\\VEN_8086&DEV_A0A1",
+   "PCI\\VEN_8086&DEV_A0A3",
+   "PCI\\VEN_8086&DEV_A0A4",
+   "PCI\\VEN_8086&DEV_A0A6",
+   "PCI\\VEN_8086&DEV_A0AC",
+   "PCI\\VEN_8086&DEV_A0AF",
+   "PCI\\VEN_8086&DEV_A0B0",
+   "PCI\\VEN_8086&DEV_A0B1",
+   "PCI\\VEN_8086&DEV_A0B2",
+   "PCI\\VEN_8086&DEV_A0B3",
+   "PCI\\VEN_8086&DEV_A0B4",
+   "PCI\\VEN_8086&DEV_A0B5",
+   "PCI\\VEN_8086&DEV_A0B6",
+   "PCI\\VEN_8086&DEV_A0B7",
+   "PCI\\VEN_8086&DEV_A0B8",
+   "PCI\\VEN_8086&DEV_A0B9",
+   "PCI\\VEN_8086&DEV_A0BA",
+   "PCI\\VEN_8086&DEV_A0BB",
+   "PCI\\VEN_8086&DEV_A0BC",
+   "PCI\\VEN_8086&DEV_A0BD",
+   "PCI\\VEN_8086&DEV_A0BE",
+   "PCI\\VEN_8086&DEV_A0BF"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "tigerlakepch-lpsystemlpss.inf",
+   "Offset": 15084875,
+   "Size": 1230,
+   "Length": 4368
+  },
+  "Cat": {
+   "Name": "tigerlakepch-lp.cat",
+   "Offset": 15074912,
+   "Size": 7793,
+   "Length": 17841
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_A0A8",
+   "PCI\\VEN_8086&DEV_A0A9",
+   "PCI\\VEN_8086&DEV_A0C7",
+   "PCI\\VEN_8086&DEV_A0DA",
+   "PCI\\VEN_8086&DEV_A0DB",
+   "PCI\\VEN_8086&DEV_A0DC",
+   "PCI\\VEN_8086&DEV_A0DD",
+   "PCI\\VEN_8086&DEV_A0EC",
+   "PCI\\VEN_8086&DEV_A0FD"
+  ]
+ },
+ {
+  "Inf": {
+   "Name": "wildcatlakesystem.inf",
+   "Offset": 15113749,
+   "Size": 1197,
+   "Length": 3539
+  },
+  "Cat": {
+   "Name": "wildcatlake.cat",
+   "Offset": 15106519,
+   "Size": 7159,
+   "Length": 11754
+  },
+  "Ids": [
+   "PCI\\VEN_8086&DEV_4D22",
+   "PCI\\VEN_8086&DEV_4D23",
+   "PCI\\VEN_8086&DEV_4D48",
+   "PCI\\VEN_8086&DEV_4D71"
+  ]
+ }
+]
